@@ -50,7 +50,7 @@ const headline = "Modernizing a 10-year-old platform without stopping delivery";
 
   <StatsStrip>
     <Stat value="2×" caption="faster CI on every pull request" />
-    <Stat value="3+10" caption="full-page features and blocks moved to Vue.js" />
+    <Stat value="3+10" caption="full-page features and blocks now on Vue.js, migrated or built new" />
     <Stat value="0" caption="big-bang rewrites, every change shipped inside client work" />
   </StatsStrip>
 
@@ -83,7 +83,7 @@ const headline = "Modernizing a 10-year-old platform without stopping delivery";
     intro="Rather than a big-bang migration, I modernize the platform piece by piece, inside normal client work."
   >
     <StepRow number="01" title="Turn client requests into refactoring opportunities">
-      <p>Refactoring happens when a client request touches legacy code. If the deadline isn’t critical, we bake the needed refactoring into the work and move that module from AngularJS to Vue.js. So far, 3 full-page features and 10 individual blocks have moved to Vue.js this way.</p>
+      <p>Refactoring happens when a client request touches legacy code. If the deadline isn’t critical, we bake the needed refactoring into the work and move that module from AngularJS to Vue.js. So far, 3 full-page features and 10 individual blocks run on Vue.js, some migrated this way and others built new.</p>
     </StepRow>
     <StepRow number="02" title="Load only what each block needs">
       <p>The platform used to load one global CSS file and one JS file on every page, even for blocks that weren’t there. I led a refactoring that splits each block’s CSS and JS, and loads them only when the block is on the page.</p>
@@ -119,7 +119,7 @@ const headline = "Modernizing a 10-year-old platform without stopping delivery";
 
   <TextSection id="outcome" index="04" title="Outcome so far">
     <p><strong>Faster feedback.</strong> Build and test time on every pull request is cut in half, and linting gates catch problems before review.</p>
-    <p><strong>Legacy shrinking from the inside.</strong> Three full-page features and 10 individual blocks now run on Vue.js, every new block loads only its own CSS and JS, and builds with Vite. None of it required a pause in client delivery.</p>
+    <p><strong>Legacy shrinking from the inside.</strong> Three full-page features and 10 individual blocks now run on Vue.js, migrated or built new. Every new block loads only its own CSS and JS, and builds with Vite. None of it required a pause in client delivery.</p>
     <p><strong>Simpler frontend code.</strong> The BFF layer removed most of the parsing and reshaping the frontend used to do, and API changes no longer ripple across the app.</p>
     <p><strong>Shared practices.</strong> Developers and QA write tests together in Playwright, and architecture decisions live in one documentation portal all three squads use.</p>
   </TextSection>
