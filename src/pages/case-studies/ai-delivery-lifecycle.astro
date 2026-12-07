@@ -1,0 +1,124 @@
+---
+import BaseLayout from "@layouts/base-layout.astro";
+import Link from "@atoms/link/link.astro";
+import Icon from "@atoms/icon/icon.astro";
+import CaseStudyNav from "@organisms/case-study-nav/case-study-nav.astro";
+import Hero from "@organisms/hero/hero.astro";
+import FactsStrip from "@organisms/facts-strip/facts-strip.astro";
+import Fact from "@molecules/fact/fact.astro";
+import StatsStrip from "@organisms/stats-strip/stats-strip.astro";
+import Stat from "@molecules/stat/stat.astro";
+import TextSection from "@organisms/text-section/text-section.astro";
+import CardGrid from "@organisms/card-grid/card-grid.astro";
+import InfoCard from "@molecules/info-card/info-card.astro";
+import StepList from "@organisms/step-list/step-list.astro";
+import StepRow from "@molecules/step-row/step-row.astro";
+import LessonList from "@organisms/lesson-list/lesson-list.astro";
+import LessonBlock from "@molecules/lesson-block/lesson-block.astro";
+
+const headline = "Bringing AI agents into the whole delivery lifecycle";
+---
+
+<BaseLayout
+  pageType="article"
+  headline={headline}
+  datePublished="2026-12-07T12:00:00-05:00"
+  title="Bringing AI agents into the whole delivery lifecycle · Nico Collin"
+  description="How I’m testing AI agents across the software delivery lifecycle at Nurun, from specs to Jira backlog to shipped tickets, and the documentation they need to work well."
+  image="/assets/social/ai-delivery-lifecycle.png"
+  imageAlt="Bringing AI agents into the whole delivery lifecycle - a Nurun case study by Nico Collin."
+  brand="spec"
+>
+  <Link variant="standalone" size="md" href="/#work">
+    <Icon name="arrow-left" />
+    All case studies
+  </Link>
+  <Hero
+    variant="page"
+    eyebrow="Case study 01 · Nurun · 2026 · In progress"
+    title={headline}
+    lead="AI assistants already help each developer write code faster. I wanted to know what happens when agents take part in the whole delivery flow, from specs to backlog to shipped tickets, and what a team has to put in place first. I’m testing it on a real project: bringing our component library back in sync with the design system."
+  />
+
+  <FactsStrip>
+    <Fact label="Role" value="Frontend tech lead, driving AI adoption across 3 squads" />
+    <Fact label="Tools" value="GitHub Copilot, shared prompts and skills, MCP servers including Figma’s, Jira, Docusaurus" />
+    <Fact label="Test project" value="Refactoring the component library to parity with the Figma design system" />
+    <Fact label="Status" value="Proof of concept, in progress" />
+  </FactsStrip>
+
+  <StatsStrip>
+    <Stat value="5" caption="stages covered, from specs to iteration" />
+    <Stat value="1" caption="source of truth for developers and agents" />
+    <Stat value="3" caption="squad leads co-writing the missing docs" />
+  </StatsStrip>
+
+  <TextSection id="context" index="01" title="Context">
+    <p>For about a year, I used AI mostly as a pair programmer in my editor, and the team does the same with GitHub Copilot. The gains were real but local: one developer, one file, one task at a time.</p>
+    <p>Much of the cost of delivery sits elsewhere: turning specs into tickets, giving each person the right context, and following conventions nobody wrote down. I wanted to see how far agents could take that part, and to make it work for the whole team, not just for coding.</p>
+    <p>I needed a real, well-bounded project to test it on. The component library from <Link variant="inline" href="/case-studies/component-library">case study 02</Link> was a natural fit: it predates the design system, and closing that gap is work the team needs anyway.</p>
+  </TextSection>
+
+  <CardGrid
+    id="challenges"
+    index="02"
+    title="Challenges"
+    intro="The models were the easy part. The context around them was not."
+  >
+    <InfoCard tag="01" title="Knowledge nobody wrote down"
+      text="Existing docs covered architecture decisions, not how to actually write code on the project. Agents can’t guess what developers learned by asking around." />
+    <InfoCard tag="02" title="Design and code had drifted"
+      text="The library was highly customizable and built before the design system, so Figma and code no longer matched. Agents need reliable design data to work from." />
+    <InfoCard tag="03" title="No dedicated time"
+      text="Client work still comes first, and the design system isn’t always a priority for designers. The experiment had to pay for itself quickly." />
+  </CardGrid>
+
+  <StepList
+    id="approach"
+    index="03"
+    title="Approach"
+    intro="I treated context as the real product: the better the inputs, the further agents can go on their own."
+  >
+    <StepRow number="01" title="Start with the tools the team already has">
+      <p>Rather than adding a new platform, I built on GitHub Copilot, which the whole team uses. I write shared prompts and skills for documentation and low-level coding, and connect MCP servers such as Figma’s so agents can read designs directly.</p>
+    </StepRow>
+    <StepRow number="02" title="Make Figma the data, not just the picture">
+      <p>I’m pushing for a quality design system in Figma as the single source of truth. Agents extract its data to refactor the library to parity, and later to go from Figma mockups straight to code that uses the design system.</p>
+    </StepRow>
+    <StepRow number="03" title="Write the context down, once">
+      <p><strong>One place for each kind of knowledge.</strong> Architecture and conventions live in the documentation portal. How-tos and commands live in the README next to the code. Agent and skill files point to both instead of copying them, and Storybook covers tokens, icons and component examples.</p>
+      <p><strong>A workshop with the squad leads.</strong> I can’t write it all alone, so I ran a full-day workshop with the three squad leads to list the gaps and the key guidance. They own parts of the writing, and I finalize the docs with AI. The goal is a shared knowledge base the leads grow with me.</p>
+    </StepRow>
+    <StepRow number="04" title="Run the full loop">
+      <p>From documented PRDs and specs, an agent builds the Jira backlog of initiatives, epics and stories, organizes a sprint, then picks up tickets and iterates on them.</p>
+      <p><strong>Same bar as everyone.</strong> The output goes through the same pull request reviews and CI gates as any other change.</p>
+    </StepRow>
+    <StepRow number="05" title="Turn the experiment into team assets">
+      <p>Each step of the proof of concept leaves something reusable behind: documentation, prompts and skills that future AI-assisted features can start from, for the whole team and not just one developer.</p>
+    </StepRow>
+  </StepList>
+
+  <LessonList
+    id="lessons"
+    index="04"
+    title="What I’m learning so far"
+    intro="The work is still in progress, but a few lessons are already clear."
+  >
+    <LessonBlock
+      statement="Context is the bottleneck, not the model."
+      support="Most of the effort so far has gone into writing down what the team knew implicitly. Agents are only as good as the documentation and design data they’re given."
+    />
+    <LessonBlock
+      statement="Docs for agents are docs for people."
+      support="The rules I write so agents follow conventions are the same ones new developers were missing. Every gap closed for AI helps the team too."
+    />
+    <LessonBlock
+      statement="Test on real work with a clear finish line."
+      support="Parity with the design system is easy to check, so it’s easy to judge what the agents actually delivered."
+    />
+  </LessonList>
+
+  <CaseStudyNav
+    next={{ href: "/case-studies/component-library", title: "Taking control of an inherited component library" }}
+  />
+</BaseLayout>

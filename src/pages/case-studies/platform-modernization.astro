@@ -23,7 +23,7 @@ const headline = "Modernizing a 10-year-old platform without stopping delivery";
   pageType="article"
   headline={headline}
   datePublished="2026-10-20T12:00:00-04:00"
-  dateModified="2026-10-21T12:00:00-04:00"
+  dateModified="2026-12-07T12:00:00-05:00"
   title="Modernizing a 10-year-old platform without stopping delivery · Nico Collin"
   description="How I modernize a legacy Java and AngularJS platform at Nurun, improving frontend architecture, build tooling, and CI while three squads keep shipping."
   image="/assets/social/platform-modernization.png"
@@ -36,7 +36,7 @@ const headline = "Modernizing a 10-year-old platform without stopping delivery";
   </Link>
   <Hero
     variant="page"
-    eyebrow="Case study 02 · Nurun · 2023–present"
+    eyebrow="Case study 03 · Nurun · 2023–present"
     title={headline}
     lead="As frontend tech lead on a multi-brand automotive account, I modernize a 10-year-old content-driven Java platform while three squads keep shipping. Instead of a rewrite, client work becomes the vehicle for improving the stack, one module and one block at a time."
   />
@@ -50,8 +50,8 @@ const headline = "Modernizing a 10-year-old platform without stopping delivery";
 
   <StatsStrip>
     <Stat value="2×" caption="faster CI on every pull request" />
-    <Stat value="3" caption="squads kept shipping" />
-    <Stat value="10+" caption="years of legacy, modernized in place" />
+    <Stat value="BFF" caption="API layer shaped for the frontend, built by the backend team" />
+    <Stat value="0" caption="big-bang rewrites, every change shipped inside client work" />
   </StatsStrip>
 
   <TextSection id="context" index="01" title="Context">
@@ -101,22 +101,32 @@ const headline = "Modernizing a 10-year-old platform without stopping delivery";
     </StepRow>
     <StepRow number="05" title="From Ghost Inspector to Playwright">
       <p>The QA team wanted to move away from Ghost Inspector. I drove the initiative and set up a full Playwright architecture where developers and QA write end-to-end tests together.</p>
+      <p><strong>Beyond end-to-end.</strong> The suite also covers visual regression, so unintended UI changes are caught before they reach the client.</p>
       <p><strong>Adoption.</strong> One squad now runs it on a regular cadence, and a second squad is ramping up.</p>
     </StepRow>
-    <StepRow number="06" title="Spread knowledge across squads">
+    <StepRow number="06" title="Treat accessibility and search as requirements">
+      <p>I champion WCAG AA accessibility on the platform, working with an accessibility expert, and make sure pages stay compliant for search engines and for AI search bots (GEO), not just for visitors.</p>
+    </StepRow>
+    <StepRow number="07" title="Spread knowledge across squads">
       <p><strong>Documentation portal.</strong> Documentation had been missing since day one, and the team kept flagging it. Confluence existed, but people struggled to find what they needed. I introduced a Docusaurus portal where I document every frontend architecture decision, and I keep improving it over time.</p>
       <p><strong>Coaching.</strong> I coach the squad leads and the team.</p>
       <p><strong>Workshops.</strong> I facilitate workshops and collaboration across squads.</p>
     </StepRow>
-    <StepRow number="07" title="Bring AI into the workflow">
-      <p>The team mainly uses GitHub Copilot, and I’m still exploring how to work with it well. I write shared prompts and skills, and connect MCP servers such as Figma’s.</p>
-      <p><strong>An AI refactoring workflow.</strong> I’m building an AI workflow to bring the component library back in sync with the design system, and to help migrate the main app. It uses the documentation portal as the single source of truth for rules and guidelines. Early results are promising.</p>
+    <StepRow number="08" title="Bring AI into the workflow">
+      <p>Beyond in-editor assistance with GitHub Copilot, I’m testing AI agents across the whole delivery flow, from specs to backlog to shipped tickets, using the documentation portal as their source of truth. That work has its own write-up: <Link variant="inline" href="/case-studies/ai-delivery-lifecycle">case study 01</Link>.</p>
     </StepRow>
   </StepList>
 
+  <TextSection id="outcome" index="04" title="Outcome so far">
+    <p><strong>Faster feedback.</strong> Build and test time on every pull request is cut in half, and linting gates catch problems before review.</p>
+    <p><strong>Legacy shrinking from the inside.</strong> Most of the complex blocks now run on Vue.js, every new block loads only its own CSS and JS, and builds with Vite. None of it required a pause in client delivery.</p>
+    <p><strong>Simpler frontend code.</strong> The BFF layer removed most of the parsing and reshaping the frontend used to do, and API changes no longer ripple across the app.</p>
+    <p><strong>Shared practices.</strong> Developers and QA write tests together in Playwright, and architecture decisions live in one documentation portal all three squads use.</p>
+  </TextSection>
+
   <LessonList
     id="lessons"
-    index="04"
+    index="05"
     title="What I’d do differently"
     intro="Most of these lessons are about what incremental modernization needs to stay on track."
   >

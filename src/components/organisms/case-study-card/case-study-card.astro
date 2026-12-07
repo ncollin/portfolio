@@ -27,12 +27,14 @@ const { href, number, meta, title, summary, draft = false } = Astro.props;
         <a href={href} class={styles["nc-case-study-card__link"]}>{title}</a>
       </h3>
       <p class={styles["nc-case-study-card__summary"]}>{summary}</p>
-      <span class={styles["nc-case-study-card__cta"]} aria-hidden="true">
-        Read case study <Icon name="arrow-right" />
-      </span>
     </div>
     <div class={styles["nc-case-study-card__stats"]}>
       <slot name="stats" />
     </div>
+    <p class={styles["nc-case-study-card__footer"]} aria-hidden="true">
+      <span class={styles["nc-case-study-card__cta"]}>
+        Read case study <Icon name="arrow-right" />
+      </span>
+    </p>
   </article>
 </li>
