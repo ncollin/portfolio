@@ -10,6 +10,7 @@ import Stat from "@molecules/stat/stat.astro";
 import CardGrid from "@organisms/card-grid/card-grid.astro";
 import InfoCard from "@molecules/info-card/info-card.astro";
 import TokenDiagram from "./_components/token-diagram/token-diagram.astro";
+import FigmaPipeline from "./_components/figma-pipeline/figma-pipeline.astro";
 import StepList from "@organisms/step-list/step-list.astro";
 import StepRow from "@molecules/step-row/step-row.astro";
 import LessonList from "@organisms/lesson-list/lesson-list.astro";
@@ -97,6 +98,7 @@ const headline = "Taking control of an inherited component library";
       </StepRow>
       <StepRow number="05" title="Make Figma the source of truth">
         <p>To keep design and code from drifting apart, I wrote scripts that pull token data from Figma through its REST API and generate a specification file in the W3C Design Tokens Community Group format, convertible to any platform: web, Android and others.</p>
+        <FigmaPipeline />
         <p><strong>Icons too.</strong> The same pipeline downloaded the icon set through the Figma API for an icon component to consume. Both pipelines were built by hand, before AI tools were part of my workflow.</p>
         <p><strong>Documentation.</strong> The library’s monorepo published utilities, a Storybook and a Docusaurus documentation portal alongside the components.</p>
       </StepRow>
