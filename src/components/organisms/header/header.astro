@@ -31,10 +31,6 @@ const workAriaCurrent = inWork ? "true" : undefined;
         grid shows it on the first row, and reading-flow (header CSS) makes
         keyboard focus follow that visual order where supported. */}
     <div class={styles["nc-header__brand"]}>
-      {/* Visible hint for first-time visitors, shown when the row has room.
-          aria-hidden: the fieldset's legend, "Portfolio brand", already
-          names the group, and contains this word (label in name). */}
-      <span class={styles["nc-header__brand-label"]} aria-hidden="true">Brand</span>
       <SegmentedControl label="Portfolio brand">
         <Segment name="brand-selector" value="spec" checked>spec</Segment>
         <Segment name="brand-selector" value="bold">bold</Segment>
