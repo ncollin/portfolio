@@ -3,6 +3,7 @@
 // Facts only from the case study text: five gates, three live, a person
 // decides at every gate, and every run is kept as evidence.
 import styles from "./gate-pipeline.module.css";
+import Icon from "@atoms/icon/icon.astro";
 
 const gates = [
   { name: "Initiative", live: true },
@@ -38,7 +39,7 @@ const captionId = "gate-pipeline-caption";
       <p class={styles["nc-gate-pipeline__label"]}>At every gate</p>
       <p class={styles["nc-gate-pipeline__flow"]}>
         <span>Agent proposes</span>
-        <span class={styles["nc-gate-pipeline__arrow"]} aria-hidden="true">→</span>
+        <span class={styles["nc-gate-pipeline__arrow"]} aria-hidden="true"><Icon name="arrow-right" /></span>
         <span>Person decides</span>
       </p>
       <ul class={styles["nc-gate-pipeline__list"]}>

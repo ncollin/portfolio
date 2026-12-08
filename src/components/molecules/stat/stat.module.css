@@ -6,7 +6,21 @@
 }
 
 .nc-stat__value {
+  display: inline-flex;
+  align-items: center;
   color: var(--nc-color-text-accent);
+}
+
+/* Arrow icon inside a value ("0→5"): scales with the number and gets a
+   stroke heavy enough to sit beside large figures */
+.nc-stat__value svg {
+  inline-size: 0.7em;
+  block-size: 0.7em;
+  margin-inline: 0.1em;
+}
+
+.nc-stat__value svg * {
+  stroke-width: 0.12em;
 }
 
 .nc-stat--lg .nc-stat__value {

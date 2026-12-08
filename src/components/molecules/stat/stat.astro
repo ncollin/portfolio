@@ -1,5 +1,6 @@
 ---
 import styles from "@molecules/stat/stat.module.css";
+import Icon from "@atoms/icon/icon.astro";
 
 interface Props {
   value: string;
@@ -8,9 +9,26 @@ interface Props {
 }
 
 const { value, caption, size = "lg" } = Astro.props;
+
+// "→" isn't in the fonts' latin subset, so the browser would draw it from a
+// fallback font, sitting low. Render it as the system's arrow icon instead,
+// with "to" for screen readers ("0→5" reads "0 to 5").
+const parts = value.split("→");
 ---
 
 <p class:list={[styles["nc-stat"], styles[`nc-stat--${size}`]]}>
-  <span class={styles["nc-stat__value"]}>{value}</span>
+  <span class={styles["nc-stat__value"]}>
+    {parts.map((part, index) => (
+      <>
+        {index > 0 && (
+          <>
+            <Icon name="arrow-right" />
+            <span class="visually-hidden"> to </span>
+          </>
+        )}
+        {part}
+      </>
+    ))}
+  </span>
   <span class={styles["nc-stat__caption"]}>{caption}</span>
 </p>
