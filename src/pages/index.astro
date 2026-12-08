@@ -19,7 +19,7 @@ import ContactBlock from "@organisms/contact-block/contact-block.astro";
   description="Frontend tech lead based in Laval, Quebec. Explore my work in design systems, frontend architecture, platform modernization, and team leadership."
   brand="spec"
 >
-  <Hero variant="home" eyebrow="FRONTEND_TECH_LEAD · LAVAL, QC" title="I build the UI foundations teams ship on." lead="Frontend tech lead at Nurun, previously Tecsys and Ubisoft. I modernize legacy platforms without stopping delivery, and build the design systems and teams that keep them moving.">
+  <Hero variant="home" eyebrow="FRONTEND_TECH_LEAD · LAVAL, QC · OPEN TO REMOTE" title="I build the UI foundations teams ship on." lead="Frontend tech lead at Nurun, previously Tecsys and Ubisoft. I modernize legacy platforms without stopping delivery, and build the design systems and teams that keep them moving.">
     <Fragment slot="actions">
       <Button href="#work">View case studies <Icon name="arrow-down" /></Button>
       <Button variant="secondary" href="/assets/nico-collin-resume.pdf" target="_blank">Download resume <Icon name="download" /></Button>
@@ -35,11 +35,25 @@ import ContactBlock from "@organisms/contact-block/contact-block.astro";
 
   <WorkList>
     <CaseStudyCard
-      href="/case-studies/component-library"
+      href="/case-studies/ai-delivery-lifecycle"
       number="01"
+      meta="Personal project · 2026"
+      title="Bringing AI agents into the whole delivery lifecycle"
+      summary="A proof of concept where AI agents propose and people approve, from initiative to stories to design, with every run kept as evidence."
+    >
+      <Fragment slot="stats">
+        <Stat size="sm" value="3/5" caption="gates live" />
+        <Stat size="sm" value="4" caption="agent roles" />
+        <Stat size="sm" value="0→5" caption="enablers with skills" />
+      </Fragment>
+    </CaseStudyCard>
+
+    <CaseStudyCard
+      href="/case-studies/component-library"
+      number="02"
       meta="Nurun · 2023–present"
       title="Taking control of an inherited component library"
-      summary="Turned an unfunded, unscoped library into a token-driven design system themed across seven brands."
+      summary="Took over an unfunded, unscoped library and co-built the token-driven design system that now themes seven brands."
     >
       <Fragment slot="stats">
         <Stat size="sm" value="~30" caption="components" />
@@ -50,28 +64,28 @@ import ContactBlock from "@organisms/contact-block/contact-block.astro";
 
     <CaseStudyCard
       href="/case-studies/platform-modernization"
-      number="02"
+      number="03"
       meta="Nurun · 2023–present"
       title="Modernizing a 10-year-old platform without stopping delivery"
-      summary="Using client work as the vehicle to move a legacy Java and AngularJS platform forward, one block at a time."
+      summary="Moving a legacy Java and AngularJS platform forward inside client work, one block at a time."
     >
       <Fragment slot="stats">
         <Stat size="sm" value="2×" caption="faster CI" />
-        <Stat size="sm" value="3" caption="squads aligned" />
-        <Stat size="sm" value="10+" caption="years of legacy" />
+        <Stat size="sm" value="3+10" caption="features &amp; blocks on Vue" />
+        <Stat size="sm" value="0" caption="big-bang rewrites" />
       </Fragment>
     </CaseStudyCard>
 
     <CaseStudyCard
       href="/case-studies/tecsys-design-practice"
-      number="03"
+      number="04"
       meta="Tecsys · 2018–2023"
       title="Building a frontend and design practice from zero"
       summary="From first frontend hire to tech lead of a nine-person UX team, with a design system shared across three products."
     >
       <Fragment slot="stats">
         <Stat size="sm" value="9" caption="UX team, from 1" />
-        <Stat size="sm" value="~30" caption="components" />
+        <Stat size="sm" value="100+" caption="tokens" />
         <Stat size="sm" value="3" caption="products" />
       </Fragment>
     </CaseStudyCard>
@@ -83,12 +97,12 @@ import ContactBlock from "@organisms/contact-block/contact-block.astro";
     <InfoCard tag="02" title="Design and code grow together"
       text="A system is only as strong as the partnership between designers and developers." />
     <InfoCard tag="03" title="Adoption is a people problem"
-      text="Champions inside teams do more for a system than any process imposed from outside." />
+      text="Learned the hard way: champions inside teams do more for a system than any process imposed from outside." />
   </CardGrid>
 
   <ContactBlock
     title="Let’s talk."
-    text="Open to UI architecture and frontend leadership roles."
+    text="Open to UI architecture and frontend leadership roles: on-site, hybrid or remote."
   >
     <Fragment slot="actions">
       <Button href="mailto:nico.collin.84@gmail.com" variant="secondary">

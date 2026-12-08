@@ -24,7 +24,7 @@ const headline = "Taking control of an inherited component library";
   pageType="article"
   headline={headline}
   datePublished="2026-10-20T12:00:00-04:00"
-  dateModified="2026-10-21T12:00:00-04:00"
+  dateModified="2026-12-07T12:00:00-05:00"
   title="Taking control of an inherited component library · Nico Collin"
   description="How I turned an inherited component library into a token-driven design system themed across seven brands at Nurun."
   image="/assets/social/component-library.png"
@@ -37,7 +37,7 @@ const headline = "Taking control of an inherited component library";
   </Link>
   <Hero
       variant="page"
-      eyebrow="Case study 01 · Nurun · 2023–present"
+      eyebrow="Case study 02 · Nurun · 2023–present"
       title={headline}
       lead="I inherited a cross-project component library I hadn’t designed, with no budget and no clear scope. As frontend tech lead on a multi-brand automotive account, I turned it into a token-driven design system themed across seven brands, trading open-ended flexibility for controlled choices."
     />
@@ -59,7 +59,7 @@ const headline = "Taking control of an inherited component library";
       <p>Another lead had started a component library meant to be shared across Nurun’s client projects. The goal was to make it highly customizable, so projects with very different design directions could all build on the same foundation.</p>
       <p>Some foundational choices were already made when I joined. The library was built as web components with StencilJS, so the same components could be shared across different technologies and projects.</p>
       <p>My initial mandate was to help put that library in place. When the colleague who started it left, it was handed to me, along with its vision, setup and requirements, none of which I had been involved in.</p>
-      <p>The library was only part of my job. As the frontend tech lead on the automotive client account, I also defined the technical approach for every new feature, supported three squads of about 15 people, coached the team, and improved the project’s frontend stack. The design system work had to fit alongside all of that.</p>
+      <p>The library was only part of my job. Leading frontend for the whole account, I had to fit the design system work in between feature architecture, coaching and the rest of the platform.</p>
     </TextSection>
 
     <CardGrid id="challenges" index="02" title="Challenges">
@@ -79,7 +79,7 @@ const headline = "Taking control of an inherited component library";
       id="approach"
       index="04"
       title="Approach"
-      intro="With no budget and no shared roadmap, I used my own client project as the vehicle for moving the library forward."
+      intro="With no budget and no shared roadmap, I moved the library forward through my own client project."
     >
       <StepRow number="01" title="Work through a client project">
         <p>I developed the library inside the automotive client project. Each improvement was driven by an actual client need, which justified the time and tested the library under real conditions.</p>
@@ -105,9 +105,16 @@ const headline = "Taking control of an inherited component library";
       </StepRow>
     </StepList>
 
+    <TextSection id="outcome" index="05" title="Outcome">
+      <p><strong>Seven brands from one system.</strong> Every brand runs on the same components and token foundation, each in light and dark: 14 themes that only swap the semantic layer.</p>
+      <p><strong>New work stays on the system.</strong> All new development uses tokens and variant props, with no CSS injected through props and no hardcoded values, held in place by reviews and CI gates. Older styles are only partly migrated, and that remaining gap is tracked as design debt.</p>
+      <p><strong>Design and code share one source.</strong> Tokens and icons come straight from Figma, so a design change reaches code through the pipeline, not through a handoff.</p>
+      <p><strong>What’s next.</strong> Closing the remaining gap between the library and the design system, component by component.</p>
+    </TextSection>
+
     <LessonList
       id="lessons"
-      index="05"
+      index="06"
       title="What I’d do differently"
       intro="Since I inherited this initiative, most of my lessons are about how a shared library should start."
     >
@@ -122,6 +129,7 @@ const headline = "Taking control of an inherited component library";
     </LessonList>
 
   <CaseStudyNav
+    previous={{ href: "/case-studies/ai-delivery-lifecycle", title: "Bringing AI agents into the whole delivery lifecycle" }}
     next={{ href: "/case-studies/platform-modernization", title: "Modernizing a 10-year-old platform without stopping delivery" }}
   />
 </BaseLayout>

@@ -6,15 +6,17 @@
   --_shadow: var(--nc-shadow-offset-default);
 
   position: relative; /* anchors the stretched link */
-  /* Mobile first. Base: text, then stats below at full width.
-     From lg: stats to the right of the text. */
+  /* Mobile first. Base: text, stats, then the call to action in a footer row.
+     From lg: stats to the right of the text, footer across the full width. */
   display: flex;
   flex-direction: column;
   column-gap: var(--nc-gap-xl);
   row-gap: var(--nc-gap-lg);
   padding: var(--nc-padding-xl);
   background-color: var(--nc-color-background-container);
-  border: var(--nc-border-width-default) solid var(--nc-color-border-default);
+  /* Control border, not the default one: the card is a link, and in themes
+     without a shadow the border is what sets it apart from static boxes */
+  border: var(--nc-border-width-default) solid var(--nc-color-border-control);
   border-radius: var(--nc-border-radius-md);
   box-shadow: var(--_shadow) var(--_shadow) var(--nc-shadow-blur) var(--nc-shadow-color);
   transition-property: background-color, border-color, box-shadow, transform;
@@ -76,18 +78,29 @@
   line-height: var(--nc-line-height-body);
 }
 
+/* Footer row: separated from the content so the action reads as the card's
+   outcome, not as another line of text */
+.nc-case-study-card__footer {
+  display: flex;
+  margin: 0;
+  padding-block-start: var(--nc-padding-lg);
+  border-block-start: var(--nc-border-width-default) solid var(--nc-color-border-default);
+}
+
 .nc-case-study-card__cta {
   display: inline-flex;
   align-items: center;
   gap: var(--nc-gap-xs);
-  color: var(--nc-color-text-primary);
+  color: var(--nc-color-text-accent);
   font-family: var(--nc-font-family-control);
   font-size: var(--nc-font-size-control);
   font-weight: var(--nc-font-weight-control);
   line-height: var(--nc-line-height-control);
   letter-spacing: var(--nc-letter-spacing-control);
   text-transform: var(--nc-text-transform-control);
-  transition: color var(--nc-motion-duration-fast) var(--nc-motion-easing-standard);
+  transition-property: color, gap;
+  transition-duration: var(--nc-motion-duration-fast);
+  transition-timing-function: var(--nc-motion-easing-standard);
 }
 
 /* Same width and equal columns on every card, so stats line up across cards */
@@ -123,7 +136,8 @@
     );
   }
   .nc-case-study-card__body:hover .nc-case-study-card__cta {
-    color: var(--nc-color-text-accent);
+    gap: var(--nc-gap-sm); /* the arrow nudges toward the destination */
+    color: var(--nc-color-text-accent-hover);
   }
 }
 
@@ -146,6 +160,9 @@
   .nc-case-study-card__cta {
     transition-property: background-color, border-color, color;
   }
+  .nc-case-study-card__body:hover .nc-case-study-card__cta {
+    gap: var(--nc-gap-xs);
+  }
   .nc-case-study-card__body:hover,
   .nc-case-study-card__body:active {
     transform: none;
@@ -166,17 +183,14 @@
 }
 
 @media (min-width: 64em) {
+  /* Same width on every card, so stats line up across cards */
   .nc-case-study-card__body {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--nc-min-width-column) * 1.75));
     align-items: center;
   }
 
-  .nc-case-study-card__text {
-    flex: 1 1 var(--nc-min-width-column);
-  }
-
-  /* Same width on every card, so stats line up across cards */
-  .nc-case-study-card__stats {
-    flex: 0 1 calc(var(--nc-min-width-column) * 1.75);
+  .nc-case-study-card__footer {
+    grid-column: 1 / -1;
   }
 }

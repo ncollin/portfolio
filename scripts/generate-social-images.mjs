@@ -35,19 +35,25 @@ const previews = [
   },
   {
     file: "component-library",
-    label: "CASE STUDY 01 / NURUN",
+    label: "CASE STUDY 02 / NURUN",
     lines: ["Taking control of an", "inherited component", "library"],
     detail: "DESIGN SYSTEMS / TOKENS / SEVEN BRANDS",
   },
   {
     file: "platform-modernization",
-    label: "CASE STUDY 02 / NURUN",
+    label: "CASE STUDY 03 / NURUN",
     lines: ["Modernizing a 10-year-old", "platform without", "stopping delivery"],
     detail: "FRONTEND ARCHITECTURE / BUILD & CI",
   },
   {
+    file: "ai-delivery-lifecycle",
+    label: "CASE STUDY 01 / PERSONAL PROJECT",
+    lines: ["Bringing AI agents into", "the whole delivery", "lifecycle"],
+    detail: "AI AGENTS / REVIEW GATES / EVIDENCE",
+  },
+  {
     file: "tecsys-design-practice",
-    label: "CASE STUDY 03 / TECSYS",
+    label: "CASE STUDY 04 / TECSYS",
     lines: ["Building a frontend", "and design practice", "from zero"],
     detail: "TEAM LEADERSHIP / SHARED DESIGN SYSTEM",
   },

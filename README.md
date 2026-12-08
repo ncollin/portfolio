@@ -233,7 +233,7 @@ Organisms accept content through a default slot. `step-list`, `lesson-list`, and
 
 ### Case study content
 
-All three case studies are final and indexable. The token diagram in the component-library case study (`case-studies/_components/token-diagram`) is a one-off illustration, not a design system component. Its `stla` examples are confirmed Nurun token names describing the case study, not this site's `nc` tokens.
+All case studies are indexable. The token diagram in the component-library case study (`case-studies/_components/token-diagram`) is a one-off illustration, not a design system component. Its `ds` examples are neutral stand-ins for the client project's token names (kept generic so the client isn't identifiable), not this site's `nc` tokens.
 
 ## SEO
 

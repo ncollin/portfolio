@@ -1,0 +1,124 @@
+---
+import BaseLayout from "@layouts/base-layout.astro";
+import Link from "@atoms/link/link.astro";
+import Icon from "@atoms/icon/icon.astro";
+import CaseStudyNav from "@organisms/case-study-nav/case-study-nav.astro";
+import Hero from "@organisms/hero/hero.astro";
+import FactsStrip from "@organisms/facts-strip/facts-strip.astro";
+import Fact from "@molecules/fact/fact.astro";
+import StatsStrip from "@organisms/stats-strip/stats-strip.astro";
+import Stat from "@molecules/stat/stat.astro";
+import TextSection from "@organisms/text-section/text-section.astro";
+import CardGrid from "@organisms/card-grid/card-grid.astro";
+import InfoCard from "@molecules/info-card/info-card.astro";
+import StepList from "@organisms/step-list/step-list.astro";
+import StepRow from "@molecules/step-row/step-row.astro";
+import LessonList from "@organisms/lesson-list/lesson-list.astro";
+import LessonBlock from "@molecules/lesson-block/lesson-block.astro";
+
+const headline = "Bringing AI agents into the whole delivery lifecycle";
+---
+
+<BaseLayout
+  pageType="article"
+  headline={headline}
+  datePublished="2026-12-07T12:00:00-05:00"
+  title="Bringing AI agents into the whole delivery lifecycle · Nico Collin"
+  description="A personal proof of concept: AI agents propose, people approve, from initiative to stories to component design, with every run kept as evidence."
+  image="/assets/social/ai-delivery-lifecycle.png"
+  imageAlt="Bringing AI agents into the whole delivery lifecycle - a personal case study by Nico Collin."
+  brand="spec"
+>
+  <Link variant="standalone" size="md" href="/#work">
+    <Icon name="arrow-left" />
+    All case studies
+  </Link>
+  <Hero
+    variant="page"
+    eyebrow="Case study 01 · Personal project · 2026 · In progress"
+    title={headline}
+    lead="AI already helps each developer write code faster. On my own time, I built a proof of concept to test something bigger: agents that take part in the whole delivery flow, from spec to stories to design, with a person approving every step."
+  />
+
+  <FactsStrip>
+    <Fact label="Role" value="Solo project: designed the flow, built it, reviewed every gate" />
+    <Fact label="Tools" value="Claude Code, Docker, TypeScript, Figma, Spectacular" />
+    <Fact label="Test case" value="A button component from a real library refactoring" />
+    <Fact label="Status" value="Proof of concept, 3 of 5 gates running live" />
+  </FactsStrip>
+
+  <StatsStrip>
+    <Stat value="3/5" caption="review gates running live, from initiative to design" />
+    <Stat value="4" caption="agent roles, each mirroring the person who reviews it" />
+    <Stat value="0→5" caption="enablers proposed once the agent had a skill, not just a role" />
+  </StatsStrip>
+
+  <TextSection id="context" index="01" title="Context">
+    <p>The question wasn’t “can AI write a button?” It was whether a team could really work this way, and what has to be true first.</p>
+    <p>I built a small orchestrator that simulates where each step would happen: a spec marked ready in Confluence, pipelines running as containers, proposals written as Jira items and pull requests. At every gate, a person approves, asks for changes or blocks the run.</p>
+  </TextSection>
+
+  <CardGrid
+    id="challenges"
+    index="02"
+    title="Challenges"
+    intro="The model was rarely the problem. The context around it was."
+  >
+    <InfoCard tag="01" title="Guidance nobody could trust"
+      text="The AI instructions repeated the same rules in four files, and one taught a test convention the QA team had already replaced." />
+    <InfoCard tag="02" title="Too little context, or too much"
+      text="The first agent couldn’t see the code or the standards. Mounting everything would have made its output impossible to explain." />
+    <InfoCard tag="03" title="Runs you can’t compare"
+      text="With overwritten outputs and the model on “auto”, nobody could tell whether a better result came from the guidance or from luck." />
+  </CardGrid>
+
+  <StepList
+    id="approach"
+    index="03"
+    title="Approach"
+    intro="Four principles, each one learned by running the flow."
+  >
+    <StepRow number="01" title="An agent’s role mirrors its reviewer">
+      <p>Four roles: Product Owner, Frontend Tech Lead, Senior Frontend Developer and QA. One rule for all of them: the agent never decides. When context is missing, it carries on and flags every gap.</p>
+    </StepRow>
+    <StepRow number="02" title="One source of standards, for people and agents">
+      <p>Rules moved out of agent-only files into the developer portal, each with an ID, a status, a way to verify it and do/don’t examples. Duplicated guidance goes stale without anyone noticing, and agents follow whichever copy they load.</p>
+    </StepRow>
+    <StepRow number="03" title="Every run is evidence">
+      <p>Each run keeps its exact prompt, the commit of every repository it read, and every review. A context fingerprint spots identical runs, so normal variation is measured before any change gets the credit.</p>
+    </StepRow>
+    <StepRow number="04" title="Follow the team’s lifecycle, not the agent’s">
+      <p>My first design wrote stories from the component spec: waterfall, and pulled toward code. The gates now match how teams work: initiative, stories, design, technical approach, pull request.</p>
+    </StepRow>
+  </StepList>
+
+  <TextSection id="outcome" index="04" title="Outcome so far">
+    <p><strong>Planning to design, live.</strong> The initiative, the stories and the design gate run end to end. Gate 3 produced 27 accessibility requirements traced into the component spec, and every contrast ratio I checked by hand was right.</p>
+    <p><strong>Measured, not guessed.</strong> Four runs with identical context gave the same Jira description. Asked to fix three points, the agent changed only those, and refused to invent a project key it couldn’t find.</p>
+    <p><strong>Design authoring matters.</strong> The original button didn’t extract cleanly from Figma. A reworked version, with 6 variants instead of 49, did.</p>
+  </TextSection>
+
+  <LessonList
+    id="lessons"
+    index="05"
+    title="What I’m learning"
+    intro="Next up: the technical approach and the pull request gates."
+  >
+    <LessonBlock
+      statement="Most problems are context problems."
+      support="When the agent got it wrong, the fix was almost always in what it could read, not in how the prompt was worded."
+    />
+    <LessonBlock
+      statement="The role gives judgment, the skill gives the shape."
+      support="With a role alone, the agent wrote good content in the wrong form. A skill fixed the form without losing the content."
+    />
+    <LessonBlock
+      statement="Recording a gap is a result."
+      support="Halfway through, I caught myself perfecting details. “The whole flow first” kept the POC on its real question."
+    />
+  </LessonList>
+
+  <CaseStudyNav
+    next={{ href: "/case-studies/component-library", title: "Taking control of an inherited component library" }}
+  />
+</BaseLayout>
