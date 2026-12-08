@@ -8,10 +8,9 @@ const year = new Date().getFullYear();
   <Divider />
   <div class={styles["nc-footer__row"]}>
     <p class={styles["nc-footer__label"]}>© {year} Nico Collin</p>
-    <p class={styles["nc-footer__label"]}>Built with Figma tokens and Astro</p>
+    <div class={styles["nc-footer__meta"]}>
+      <p class={styles["nc-footer__label"]}>Built with Figma tokens and Astro</p>
+      <p class={styles["nc-footer__label"]}>Google Analytics cookies · ad features off · Do Not Track respected</p>
+    </div>
   </div>
-  <p class={styles["nc-footer__note"]}>
-    This site counts visits with Google Analytics, which sets cookies. Advertising features are off,
-    and nothing loads if your browser sends Do Not Track.
-  </p>
 </footer>

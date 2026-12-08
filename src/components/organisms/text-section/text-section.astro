@@ -17,4 +17,6 @@ const headingId = `${id}-heading`;
   <div class={styles["nc-text-section__body"]}>
     <slot />
   </div>
+  {/* Optional illustration, full width below the prose column */}
+  <slot name="figure" />
 </section>
