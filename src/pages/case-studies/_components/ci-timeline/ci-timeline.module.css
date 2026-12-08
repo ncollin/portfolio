@@ -1,3 +1,15 @@
+/* Vertical rhythm, as in the block loading figure: space between the two
+   groups, each label tight to its track */
+.nc-ci-timeline .nc-ci-timeline__panel {
+  gap: var(--nc-gap-lg);
+}
+
+.nc-ci-timeline__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-sm);
+}
+
 /* A shared time axis: each bar is placed by its start and share (percent
    of the old total), so "before" and "now" are on the same scale. */
 
@@ -14,6 +26,8 @@
 }
 
 .nc-ci-timeline__bar {
+  /* Width is a share of the track: padding and border must fit inside it */
+  box-sizing: border-box;
   position: absolute;
   inset-block: 0;
   inset-inline-start: calc(var(--_start) * 1%);

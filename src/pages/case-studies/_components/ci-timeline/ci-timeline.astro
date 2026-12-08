@@ -22,25 +22,29 @@ const sequential = jobs.map((job) => {
 const captionId = "ci-timeline-caption";
 ---
 
-<figure class={d["nc-diagram"]} aria-labelledby={captionId}>
-  <div class={d["nc-diagram__panel"]}>
-    <p class={d["nc-diagram__label"]}>Before: one after another</p>
-    <div class={styles["nc-ci-timeline__track"]} aria-hidden="true">
-      <div class={styles["nc-ci-timeline__row"]}>
-        {sequential.map((job) => (
-          <span class={styles["nc-ci-timeline__bar"]} style={`--_start: ${job.start}; --_share: ${job.share}`}>{job.name}</span>
-        ))}
+<figure class:list={[d["nc-diagram"], styles["nc-ci-timeline"]]} aria-labelledby={captionId}>
+  <div class:list={[d["nc-diagram__panel"], styles["nc-ci-timeline__panel"]]}>
+    <div class={styles["nc-ci-timeline__group"]}>
+      <p class={d["nc-diagram__label"]}>Before: one after another</p>
+      <div class={styles["nc-ci-timeline__track"]} aria-hidden="true">
+        <div class={styles["nc-ci-timeline__row"]}>
+          {sequential.map((job) => (
+            <span class={styles["nc-ci-timeline__bar"]} style={`--_start: ${job.start}; --_share: ${job.share}`}>{job.name}</span>
+          ))}
+        </div>
       </div>
     </div>
 
-    <p class={d["nc-diagram__label"]}>Now: in parallel</p>
-    <div class={styles["nc-ci-timeline__track"]} aria-hidden="true">
-      {jobs.map((job) => (
-        <div class={styles["nc-ci-timeline__row"]}>
-          <span class={styles["nc-ci-timeline__bar"]} style={`--_start: 0; --_share: ${job.share}`}>{job.name}</span>
-        </div>
-      ))}
-      <span class={styles["nc-ci-timeline__half"]}>½ the time</span>
+    <div class={styles["nc-ci-timeline__group"]}>
+      <p class={d["nc-diagram__label"]}>Now: in parallel</p>
+      <div class={styles["nc-ci-timeline__track"]} aria-hidden="true">
+        {jobs.map((job) => (
+          <div class={styles["nc-ci-timeline__row"]}>
+            <span class={styles["nc-ci-timeline__bar"]} style={`--_start: 0; --_share: ${job.share}`}>{job.name}</span>
+          </div>
+        ))}
+        <span class={styles["nc-ci-timeline__half"]}>½ the time</span>
+      </div>
     </div>
     <p class="visually-hidden">
       Before, build, lint and test ran one after another. Now they run at the same time, so the pipeline takes half as long.
