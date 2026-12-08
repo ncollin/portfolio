@@ -46,12 +46,23 @@ const workAriaCurrent = inWork ? "true" : undefined;
     'input[name="brand-selector"]'
   );
 
+  // Match the browser UI color to the active brand's canvas token
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  function syncThemeColor() {
+    const canvas = getComputedStyle(document.documentElement)
+      .getPropertyValue("--nc-color-background-canvas")
+      .trim();
+    if (themeColor && canvas) themeColor.content = canvas;
+  }
+  syncThemeColor();
+
   for (const input of selectors) {
     input.checked = input.value === document.documentElement.dataset.theme;
 
     input.addEventListener("change", () => {
       if (input.checked && (input.value === "spec" || input.value === "bold")) {
         document.documentElement.dataset.theme = input.value;
+        syncThemeColor();
         try {
           localStorage.setItem("nc-brand", input.value);
         } catch (error) {

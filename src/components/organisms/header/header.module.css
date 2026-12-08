@@ -16,6 +16,11 @@
   flex-direction: column;
   gap: var(--nc-gap-lg);
   background: var(--nc-color-background-canvas);
+  /* Full-bleed background: the header sits inside the layout's max-width
+     column, so content scrolling under the sticky header (like the bold
+     cards' offset shadows) would show at its sides. The border-image paints
+     the canvas color across the viewport without widening the page. */
+  border-image: linear-gradient(var(--nc-color-background-canvas) 0 0) fill 0 / 0 / 0 100vw;
   padding-top: var(--nc-padding-lg);
 }
 

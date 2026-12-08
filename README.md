@@ -1,6 +1,6 @@
 # Nico Collin — Portfolio
 
-Source for [nicocollin.app](https://nicocollin.app): a static portfolio with three case studies, built with Astro and CSS Modules, with no UI framework and no client-side framework JavaScript.
+Source for [nicocollin.app](https://nicocollin.app): a static portfolio with four case studies, built with Astro and CSS Modules, with no UI framework and no client-side framework JavaScript.
 
 The site ships two brands, **spec** (dark slate, IBM Plex) and **bold** (yellow, Archivo), driven by the same semantic tokens. Visitors switch brands with the toggle in the header.
 
@@ -37,7 +37,7 @@ Requires Node.js 22.22 or later.
     │   ├── index.astro
     │   ├── 404.astro
     │   ├── robots.txt.ts
-    │   └── case-studies/  component-library, platform-modernization, tecsys-design-practice
+    │   └── case-studies/  ai-delivery-lifecycle, component-library, platform-modernization, tecsys-design-practice
     └── styles/
         ├── layout.css
         ├── utils-classes.css

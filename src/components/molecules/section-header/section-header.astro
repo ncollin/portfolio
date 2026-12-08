@@ -11,6 +11,6 @@ const { id, title, index } = Astro.props;
 ---
 
 <h2 id={id} class={styles["nc-section-header"]}>
-  {index && <span class={styles["nc-section-header__index"]}>{index}</span>}
+  {index && <span class={styles["nc-section-header__index"]} aria-hidden="true">{index}</span>}
   {title}
 </h2>
