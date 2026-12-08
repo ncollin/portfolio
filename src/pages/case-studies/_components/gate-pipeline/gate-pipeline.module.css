@@ -4,6 +4,8 @@
 
 .nc-gate-pipeline {
   --_connector: var(--nc-gap-md);
+  /* Connectors need more contrast than spec's subtle default border */
+  --_line-color: var(--nc-color-text-tertiary);
 
   display: flex;
   flex-direction: column;
@@ -44,7 +46,7 @@
   inset-block-start: 100%;
   inset-inline-start: var(--nc-padding-lg);
   block-size: var(--_connector);
-  border-inline-start: var(--nc-border-width-default) solid var(--nc-color-border-default);
+  border-inline-start: var(--nc-border-width-default) solid var(--_line-color);
 }
 
 /* Not built yet: dashed outline, no shadow */
@@ -180,7 +182,7 @@
     inline-size: var(--_connector);
     block-size: 0;
     border-inline-start: 0;
-    border-block-start: var(--nc-border-width-default) solid var(--nc-color-border-default);
+    border-block-start: var(--nc-border-width-default) solid var(--_line-color);
   }
 
   .nc-gate-pipeline__gate--next:not(:last-child)::after,

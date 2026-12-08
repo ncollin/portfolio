@@ -1,0 +1,141 @@
+/* Two lanes, each a top-to-bottom chain of steps joined by arrows.
+   Mobile first: lanes stack. From lg, where the step row gives the
+   description two thirds of the width: lanes side by side. */
+
+.nc-figma-pipeline {
+  --_connector: var(--nc-gap-lg);
+  /* Connectors need more contrast than spec's subtle default border */
+  --_line-color: var(--nc-color-text-tertiary);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-md);
+  margin: var(--nc-gap-sm) 0 0;
+  overflow-wrap: normal;
+}
+
+.nc-figma-pipeline__lanes {
+  display: grid;
+  gap: var(--nc-gap-lg);
+  align-items: start;
+}
+
+.nc-figma-pipeline__lane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-sm);
+}
+
+.nc-figma-pipeline__label,
+.nc-figma-pipeline__kind,
+.nc-figma-pipeline__outputs li {
+  margin: 0;
+  font-family: var(--nc-font-family-label);
+  font-size: var(--nc-font-size-label);
+  font-weight: var(--nc-font-weight-label);
+  line-height: var(--nc-line-height-label);
+  letter-spacing: var(--nc-letter-spacing-label);
+  text-transform: var(--nc-text-transform-label);
+}
+
+.nc-figma-pipeline__label {
+  color: var(--nc-color-text-accent);
+}
+
+.nc-figma-pipeline__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_connector);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-figma-pipeline__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-xs);
+  padding: var(--nc-padding-md) var(--nc-padding-lg);
+  background-color: var(--nc-color-background-container);
+  border: var(--nc-border-width-default) solid var(--nc-color-border-action);
+  border-radius: var(--nc-border-radius-md);
+  box-shadow: var(--nc-shadow-offset-default) var(--nc-shadow-offset-default)
+    var(--nc-shadow-blur) var(--nc-shadow-color);
+}
+
+/* Arrow to the next step: a line with a small head, centered in the gap */
+.nc-figma-pipeline__step::after,
+.nc-figma-pipeline__step::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--nc-padding-lg);
+}
+
+.nc-figma-pipeline__step::after {
+  inset-block-start: 100%;
+  block-size: var(--_connector);
+  border-inline-start: var(--nc-border-width-default) solid var(--_line-color);
+}
+
+.nc-figma-pipeline__step::before {
+  inset-block-start: calc(100% + var(--_connector) - var(--nc-size-8));
+  inline-size: var(--nc-size-8);
+  block-size: var(--nc-size-8);
+  margin-inline-start: calc(var(--nc-size-4) * -1 + var(--nc-border-width-default) / 2);
+  border-inline-end: var(--nc-border-width-default) solid var(--_line-color);
+  border-block-end: var(--nc-border-width-default) solid var(--_line-color);
+  transform: translateY(calc(var(--nc-size-4) * -1)) rotate(45deg);
+  transform-origin: center;
+}
+
+/* The last step of a lane with no outputs has no arrow */
+.nc-figma-pipeline__step:last-child::after,
+.nc-figma-pipeline__step:last-child::before {
+  display: none;
+}
+
+.nc-figma-pipeline__kind {
+  color: var(--nc-color-text-secondary);
+}
+
+.nc-figma-pipeline__name {
+  color: var(--nc-color-text-primary);
+  font-family: var(--nc-font-family-heading-3);
+  font-size: var(--nc-font-size-body);
+  font-weight: var(--nc-font-weight-heading-3);
+  line-height: var(--nc-line-height-body);
+  letter-spacing: var(--nc-letter-spacing-heading-3);
+  text-transform: var(--nc-text-transform-heading-3);
+}
+
+/* Platform outputs: small outlined chips */
+.nc-figma-pipeline__outputs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nc-gap-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-figma-pipeline__outputs li {
+  padding: var(--nc-padding-xs) var(--nc-padding-sm);
+  color: var(--nc-color-text-primary);
+  border: var(--nc-border-width-default) dashed var(--_line-color);
+  border-radius: var(--nc-border-radius-sm);
+}
+
+.nc-figma-pipeline__caption {
+  color: var(--nc-color-text-secondary);
+  font-family: var(--nc-font-family-label);
+  font-size: var(--nc-font-size-label);
+  line-height: var(--nc-line-height-label);
+  letter-spacing: var(--nc-letter-spacing-label);
+}
+
+@media (min-width: 64em) {
+  .nc-figma-pipeline__lanes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

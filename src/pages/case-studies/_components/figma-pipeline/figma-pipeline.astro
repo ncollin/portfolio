@@ -1,0 +1,61 @@
+---
+// One-off illustration for the component library case study, not a design
+// system component. Facts only from the case study text: hand-built scripts
+// pull tokens and icons from Figma through its REST API; tokens become a
+// W3C Design Tokens (DTCG) file convertible to any platform, icons feed the
+// icon component.
+import styles from "./figma-pipeline.module.css";
+import Icon from "@atoms/icon/icon.astro";
+
+type Step = { kind: string; name: string };
+
+const lanes: { label: string; steps: Step[]; outputs?: string[] }[] = [
+  {
+    label: "Tokens",
+    steps: [
+      { kind: "Figma", name: "Token data" },
+      { kind: "Script", name: "Figma REST API" },
+      { kind: "Spec file", name: "W3C Design Tokens format" },
+    ],
+    outputs: ["Web", "Android", "Other platforms"],
+  },
+  {
+    label: "Icons",
+    steps: [
+      { kind: "Figma", name: "Icon set" },
+      { kind: "Script", name: "Figma REST API" },
+      { kind: "Code", name: "Icon component" },
+    ],
+  },
+];
+const captionId = "figma-pipeline-caption";
+---
+
+<figure class={styles["nc-figma-pipeline"]} aria-labelledby={captionId}>
+  <div class={styles["nc-figma-pipeline__lanes"]}>
+    {lanes.map((lane) => (
+      <div class={styles["nc-figma-pipeline__lane"]}>
+        <p class={styles["nc-figma-pipeline__label"]}>{lane.label}</p>
+        <ol class={styles["nc-figma-pipeline__steps"]}>
+          {lane.steps.map((step) => (
+            <li class={styles["nc-figma-pipeline__step"]}>
+              <span class={styles["nc-figma-pipeline__kind"]}>{step.kind}</span>
+              <span class={styles["nc-figma-pipeline__name"]}>{step.name}</span>
+            </li>
+          ))}
+          {lane.outputs && (
+            <li class={styles["nc-figma-pipeline__outputs"]}>
+              <span class="visually-hidden">Converted for: </span>
+              <ul>
+                {lane.outputs.map((output) => <li>{output}</li>)}
+              </ul>
+            </li>
+          )}
+        </ol>
+      </div>
+    ))}
+  </div>
+  <figcaption id={captionId} class={styles["nc-figma-pipeline__caption"]}>
+    Two hand-built pipelines keep code in step with Figma: one for tokens, one for icons.
+  </figcaption>
+</figure>
