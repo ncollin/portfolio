@@ -153,6 +153,9 @@ const structuredDataJSON = structuredData
     {structuredDataJSON && (
       <script type="application/ld+json" set:html={structuredDataJSON} />
     )}
+    <script>
+      import "../scripts/analytics";
+    </script>
   </head>
   <body>
     <div class="nc-layout">
