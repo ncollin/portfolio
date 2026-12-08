@@ -1,0 +1,52 @@
+---
+// One-off illustration for the platform modernization case study.
+// Fact from the text: pipelines restructured to run processes in parallel,
+// cutting build and test time on every pull request in half. Job names
+// and durations are illustrative; only the 2x total is measured.
+import d from "../diagram/diagram.module.css";
+import styles from "./ci-timeline.module.css";
+
+// Percent of the "before" total. Sequential: they add up to 100.
+// Parallel: the longest one (50) sets the total, so half the time.
+const jobs = [
+  { name: "Build", share: 50 },
+  { name: "Lint", share: 20 },
+  { name: "Test", share: 30 },
+];
+let start = 0;
+const sequential = jobs.map((job) => {
+  const bar = { ...job, start };
+  start += job.share;
+  return bar;
+});
+const captionId = "ci-timeline-caption";
+---
+
+<figure class={d["nc-diagram"]} aria-labelledby={captionId}>
+  <div class={d["nc-diagram__panel"]}>
+    <p class={d["nc-diagram__label"]}>Before: one after another</p>
+    <div class={styles["nc-ci-timeline__track"]} aria-hidden="true">
+      <div class={styles["nc-ci-timeline__row"]}>
+        {sequential.map((job) => (
+          <span class={styles["nc-ci-timeline__bar"]} style={`--_start: ${job.start}; --_share: ${job.share}`}>{job.name}</span>
+        ))}
+      </div>
+    </div>
+
+    <p class={d["nc-diagram__label"]}>Now: in parallel</p>
+    <div class={styles["nc-ci-timeline__track"]} aria-hidden="true">
+      {jobs.map((job) => (
+        <div class={styles["nc-ci-timeline__row"]}>
+          <span class={styles["nc-ci-timeline__bar"]} style={`--_start: 0; --_share: ${job.share}`}>{job.name}</span>
+        </div>
+      ))}
+      <span class={styles["nc-ci-timeline__half"]}>½ the time</span>
+    </div>
+    <p class="visually-hidden">
+      Before, build, lint and test ran one after another. Now they run at the same time, so the pipeline takes half as long.
+    </p>
+  </div>
+  <figcaption id={captionId} class={d["nc-diagram__caption"]}>
+    Build and test time on every pull request, cut in half. Job durations are illustrative.
+  </figcaption>
+</figure>

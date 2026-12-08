@@ -15,6 +15,8 @@ import StepList from "@organisms/step-list/step-list.astro";
 import StepRow from "@molecules/step-row/step-row.astro";
 import LessonList from "@organisms/lesson-list/lesson-list.astro";
 import LessonBlock from "@molecules/lesson-block/lesson-block.astro";
+import BlockLoading from "./_components/block-loading/block-loading.astro";
+import CiTimeline from "./_components/ci-timeline/ci-timeline.astro";
 
 const headline = "Modernizing a 10-year-old platform without stopping delivery";
 ---
@@ -89,6 +91,7 @@ const headline = "Modernizing a 10-year-old platform without stopping delivery";
       <p>The platform used to load one global CSS file and one JS file on every page, even for blocks that weren’t there. I led a refactoring that splits each block’s CSS and JS, and loads them only when the block is on the page.</p>
       <p><strong>Loading strategy.</strong> A loading layer on top applies a preload, defer or async strategy to each file.</p>
       <p><strong>Where it stands.</strong> New blocks use this system, but the legacy global files are still loaded alongside them, so page weight hasn’t dropped yet. The gains will show as legacy code is removed, block by block.</p>
+      <BlockLoading />
     </StepRow>
     <StepRow number="03" title="Propose a BFF API">
       <p>The existing APIs were so generic that the frontend had to parse and reshape almost everything. Every API change also risked breaking another part of the application.</p>
@@ -97,6 +100,7 @@ const headline = "Modernizing a 10-year-old platform without stopping delivery";
     <StepRow number="04" title="Modernize the build and delivery pipeline">
       <p><strong>Vite for the new block system.</strong> The new per-block system builds with Vite, while legacy code stays on Gulp until it’s migrated.</p>
       <p><strong>A CI pipeline twice as fast.</strong> I restructured the pipelines to run processes in parallel, cutting build and test time on every pull request in half.</p>
+      <CiTimeline />
       <p><strong>Quality gates.</strong> CI/CD gates with linting and Stylelint enforce standards automatically.</p>
     </StepRow>
     <StepRow number="05" title="From Ghost Inspector to Playwright">

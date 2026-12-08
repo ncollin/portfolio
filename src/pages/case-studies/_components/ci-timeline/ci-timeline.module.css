@@ -1,0 +1,60 @@
+/* A shared time axis: each bar is placed by its start and share (percent
+   of the old total), so "before" and "now" are on the same scale. */
+
+.nc-ci-timeline__track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-xs);
+}
+
+.nc-ci-timeline__row {
+  position: relative;
+  block-size: calc(var(--nc-line-height-label) + 2 * var(--nc-padding-xs) + 2 * var(--nc-border-width-default));
+}
+
+.nc-ci-timeline__bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--_start) * 1%);
+  inline-size: calc(var(--_share) * 1%);
+  display: flex;
+  align-items: center;
+  padding-inline: var(--nc-padding-sm);
+  overflow: hidden;
+  color: var(--nc-color-text-on-action);
+  background-color: var(--nc-color-background-action);
+  border: var(--nc-border-width-default) solid var(--nc-color-border-action);
+  border-radius: var(--nc-border-radius-sm);
+  font-family: var(--nc-font-family-label);
+  font-size: var(--nc-font-size-label);
+  font-weight: var(--nc-font-weight-label);
+  line-height: var(--nc-line-height-label);
+  letter-spacing: var(--nc-letter-spacing-label);
+  text-transform: var(--nc-text-transform-label);
+  white-space: nowrap;
+}
+
+/* Bars in the same sequential row sit edge to edge: a hairline gap */
+.nc-ci-timeline__bar + .nc-ci-timeline__bar {
+  border-inline-start-color: var(--nc-color-background-container);
+}
+
+/* The new total: a dashed marker at half the old width */
+.nc-ci-timeline__half {
+  position: absolute;
+  inset-block: calc(var(--nc-gap-xs) * -1);
+  inset-inline-start: 50%;
+  display: flex;
+  align-items: flex-end;
+  padding-inline-start: var(--nc-padding-sm);
+  border-inline-start: var(--nc-border-width-default) dashed var(--_line-color);
+  color: var(--nc-color-text-accent);
+  font-family: var(--nc-font-family-label);
+  font-size: var(--nc-font-size-label);
+  font-weight: var(--nc-font-weight-label);
+  line-height: var(--nc-line-height-label);
+  letter-spacing: var(--nc-letter-spacing-label);
+  text-transform: var(--nc-text-transform-label);
+  white-space: nowrap;
+}
