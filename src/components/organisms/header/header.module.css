@@ -1,9 +1,11 @@
 /* Mobile first.
-   Base: two rows, not sticky, so the header doesn't take a fixed share of a
-   small screen.
+   Base: two rows. The header is sticky with a negative top equal to the
+   first row, so name and toggle scroll away and only the navigation row
+   stays pinned: navigation always in reach without taking a fixed share
+   of a small screen. CSS only, no scroll script.
      name ----------- toggle
      --- Work -- Contact -- Resume ---
-   From md: one row, sticky.
+   From md: one row, sticky at the top.
      name --------- Work  Contact  Resume  toggle
    The HTML order is name, navigation, toggle (the desktop order).
    reading-flow: grid-rows makes keyboard focus and screen readers follow
@@ -12,6 +14,21 @@
    applies, which matches desktop. */
 
 .nc-header {
+  /* First row height, from the same tokens as its content: the brand
+     toggle (borders, inner padding, segment padding, label line) or the
+     site name, whichever is taller. Also used by scroll-padding-top in
+     layout.css. */
+  --_toggle-block-size: calc(
+    2 * var(--nc-border-width-default) + 2 * var(--nc-padding-xs) +
+      2 * var(--nc-padding-sm) + var(--nc-line-height-label)
+  );
+  --_first-row-block-size: max(var(--_toggle-block-size), var(--nc-line-height-heading-3));
+
+  position: sticky;
+  /* Scroll past the top padding and the first row; the row gap stays as
+     breathing room above the pinned navigation */
+  top: calc(-1 * (var(--nc-padding-lg) + var(--_first-row-block-size)));
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   gap: var(--nc-gap-lg);
@@ -74,9 +91,7 @@
 
 @media (min-width: 48em) {
   .nc-header {
-    position: sticky;
     top: 0;
-    z-index: 9999;
   }
 
   .nc-header__content {

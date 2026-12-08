@@ -52,13 +52,17 @@ body {
   }
 }
 
-/* Where in-page links (/#work, /#contact) land. Base: the header isn't
-   sticky, so only breathing room. From md: the sticky header's height,
-   built from the same tokens as the header (top padding, row height, gap,
-   divider), plus the same breathing room. The row is as tall as the brand
-   toggle or the name, whichever is taller. */
+/* Where in-page links (/#work, /#contact) land: below the pinned part of
+   the sticky header, built from the same tokens as the header, plus
+   breathing room. Base: the navigation row (row gap, 44px links, gap,
+   divider). From md: the whole one-row header (top padding, row height,
+   gap, divider). The row is as tall as the brand toggle or the name,
+   whichever is taller. */
 html {
-  scroll-padding-top: var(--nc-gap-lg);
+  scroll-padding-top: calc(
+    var(--nc-gap-md) + var(--nc-size-40) + var(--nc-size-4) +
+      var(--nc-gap-lg) + var(--nc-border-width-default) + var(--nc-gap-lg)
+  );
 }
 
 @media (min-width: 48em) {
@@ -74,4 +78,32 @@ html {
         var(--nc-gap-lg) + var(--nc-border-width-default) + var(--nc-gap-lg)
     );
   }
+}
+/* Skip link: first Tab stop, hidden until focused. Same colors as the
+   primary button so it reads as an action in both brands. */
+.nc-skip-link {
+  position: absolute;
+  inset-block-start: var(--nc-padding-sm);
+  inset-inline-start: var(--nc-padding-sm);
+  z-index: 10000; /* above the sticky header */
+  padding: var(--nc-padding-sm) var(--nc-padding-md);
+  border-radius: var(--nc-border-radius-sm);
+  background: var(--nc-color-background-action);
+  color: var(--nc-color-text-on-action);
+  font-family: var(--nc-font-family-control);
+  font-size: var(--nc-font-size-control);
+  font-weight: var(--nc-font-weight-control);
+  line-height: var(--nc-line-height-control);
+  letter-spacing: var(--nc-letter-spacing-control);
+  text-decoration: none;
+  transform: translateY(calc(-100% - 2 * var(--nc-padding-sm)));
+}
+
+.nc-skip-link:focus {
+  transform: none;
+}
+
+/* The skip link's target: focusable by script only, no ring on the whole main */
+.nc-layout__main:focus {
+  outline: none;
 }
