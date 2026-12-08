@@ -1,0 +1,12 @@
+{
+  "name": "Nico Collin — Frontend Tech Lead",
+  "short_name": "Nico Collin",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0E1116",
+  "theme_color": "#0E1116",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ]
+}

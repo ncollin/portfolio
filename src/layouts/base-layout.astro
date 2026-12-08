@@ -116,13 +116,17 @@ const structuredDataJSON = structuredData
         console.warn("Unable to restore the saved brand.", error);
       }
     </script>
-    <Font cssVariable="--nc-font-plex-sans" />
+    {/* Preload only the spec brand's body and heading weights: spec is the default brand. */}
+    <Font cssVariable="--nc-font-plex-sans" preload={[{ weight: 400, subset: "latin" }, { weight: 600, subset: "latin" }]} />
     <Font cssVariable="--nc-font-plex-mono" />
     <Font cssVariable="--nc-font-archivo" />
     <Font cssVariable="--nc-font-archivo-black" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {/* Kept in sync with the active brand's canvas color by the header script */}
+    <meta name="theme-color" content="#0E1116" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
