@@ -75,3 +75,31 @@ html {
     );
   }
 }
+/* Skip link: first Tab stop, hidden until focused. Same colors as the
+   primary button so it reads as an action in both brands. */
+.nc-skip-link {
+  position: absolute;
+  inset-block-start: var(--nc-padding-sm);
+  inset-inline-start: var(--nc-padding-sm);
+  z-index: 10000; /* above the sticky header */
+  padding: var(--nc-padding-sm) var(--nc-padding-md);
+  border-radius: var(--nc-border-radius-sm);
+  background: var(--nc-color-background-action);
+  color: var(--nc-color-text-on-action);
+  font-family: var(--nc-font-family-control);
+  font-size: var(--nc-font-size-control);
+  font-weight: var(--nc-font-weight-control);
+  line-height: var(--nc-line-height-control);
+  letter-spacing: var(--nc-letter-spacing-control);
+  text-decoration: none;
+  transform: translateY(calc(-100% - 2 * var(--nc-padding-sm)));
+}
+
+.nc-skip-link:focus {
+  transform: none;
+}
+
+/* The skip link's target: focusable by script only, no ring on the whole main */
+.nc-layout__main:focus {
+  outline: none;
+}

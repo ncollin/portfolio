@@ -162,10 +162,11 @@ const structuredDataJSON = structuredData
     </script>
   </head>
   <body>
+    <a class="nc-skip-link" href="#main">Skip to content</a>
     <div class="nc-layout">
       <Header />
 
-      <main class="nc-layout__main">
+      <main id="main" tabindex="-1" class="nc-layout__main">
         <slot />
       </main>
 

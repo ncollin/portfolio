@@ -5,9 +5,9 @@
 }
 
 /* Each slotted Stat is a cell. Element selector, since the Stat's classes
-   are hashed in its own module. */
-.nc-stats-strip > * {
-  padding: var(--nc-padding-lg);
+   are hashed in its own module. The class is doubled to win over the Stat's
+   own layout rules, whatever order the two stylesheets load in. */
+.nc-stats-strip.nc-stats-strip > * {
   background-color: var(--nc-color-background-container);
   border: var(--nc-border-width-default) solid var(--nc-color-border-default);
   border-radius: var(--nc-border-radius-md);
@@ -15,9 +15,37 @@
     var(--nc-shadow-blur) var(--nc-shadow-color);
 }
 
-/* Exactly three items: three columns from md, instead of two plus one
-   orphan when three minimum-width columns don't quite fit */
+/* Mobile first: each stat is one compact row, value beside its caption,
+   so three stats don't take a full screen before the content starts.
+   The value column has a fixed width (in the value's own em) so the
+   captions line up from one cell to the next. */
+.nc-stats-strip.nc-stats-strip > * {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--nc-gap-md);
+  padding: var(--nc-padding-md);
+}
+
+.nc-stats-strip > * > :first-child {
+  flex: 0 0 auto;
+  min-inline-size: 2.4em;
+}
+
+/* From md: back to stacked cells. Exactly three items: three columns,
+   instead of two plus one orphan when three minimum-width columns don't
+   quite fit. */
 @media (min-width: 48em) {
+  .nc-stats-strip.nc-stats-strip > * {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--nc-gap-xs);
+    padding: var(--nc-padding-lg);
+  }
+
+  .nc-stats-strip > * > :first-child {
+    min-inline-size: 0;
+  }
+
   .nc-stats-strip:has(> :nth-child(3):last-child) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

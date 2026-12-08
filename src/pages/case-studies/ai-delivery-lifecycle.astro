@@ -44,7 +44,7 @@ const headline = "Bringing AI agents into the whole delivery lifecycle";
   <FactsStrip>
     <Fact label="Role" value="Solo project: designed the flow, built it, reviewed every gate" />
     <Fact label="Tools" value="Claude Code, Docker, TypeScript, Figma, Spectacular" />
-    <Fact label="Test case" value="A button component from a real library refactoring" />
+    <Fact label="Test case" value="A button component, from Figma design to component spec" />
     <Fact label="Status" value="Proof of concept, 3 of 5 gates running live" />
   </FactsStrip>
 
@@ -67,9 +67,9 @@ const headline = "Bringing AI agents into the whole delivery lifecycle";
     intro="The model was rarely the problem. The context around it was."
   >
     <InfoCard tag="01" title="Which rules does the agent follow?"
-      text="The team’s AI instructions were spread across four files that repeated each other. One still taught a testing convention QA had already dropped, so the agent was confidently following an outdated rule." />
+      text="The agent’s instructions came from four files that repeated each other. One still taught a testing convention that was no longer in use, and the agent followed it with full confidence." />
     <InfoCard tag="02" title="How much should the agent see?"
-      text="The first agent couldn’t see the code or the team’s standards, so it guessed. Giving it everything wasn’t the answer either: with that much input, nobody could tell why it produced what it did." />
+      text="The first agent couldn’t see the code or the coding standards, so it guessed. Giving it everything wasn’t the answer either: with that much input, nobody could tell why it produced what it did." />
     <InfoCard tag="03" title="Did a change actually help?"
       text="Each run overwrote the last one, and the model was picked automatically. When a result improved, there was no way to tell whether it came from better instructions or plain luck." />
   </CardGrid>
@@ -84,7 +84,7 @@ const headline = "Bringing AI agents into the whole delivery lifecycle";
       <p>Four roles: Product Owner, Frontend Tech Lead, Senior Frontend Developer and QA. One rule for all of them: the agent never decides. When context is missing, it carries on and flags every gap.</p>
     </StepRow>
     <StepRow number="02" title="One source of standards, for people and agents">
-      <p>Rules moved out of agent-only files into the developer portal, each with an ID, a status, a way to verify it and do/don’t examples. Duplicated guidance goes stale without anyone noticing, and agents follow whichever copy they load.</p>
+      <p>Rules moved out of agent-only files into a single standards source that people read too, each with an ID, a status, a way to verify it and do/don’t examples. Duplicated guidance goes stale without anyone noticing, and agents follow whichever copy they load.</p>
     </StepRow>
     <StepRow number="03" title="Every run is evidence">
       <p>Each run keeps its exact prompt, the commit of every repository it read, and every review. A context fingerprint spots identical runs, so normal variation is measured before any change gets the credit.</p>
@@ -97,7 +97,7 @@ const headline = "Bringing AI agents into the whole delivery lifecycle";
   <TextSection id="outcome" index="04" title="Outcome so far">
     <p><strong>Planning to design, live.</strong> The initiative, the stories and the design gate run end to end. Gate 3 produced 27 accessibility requirements traced into the component spec, and every contrast ratio I checked by hand was right.</p>
     <p><strong>Measured, not guessed.</strong> Four runs with identical context gave the same Jira description. Asked to fix three points, the agent changed only those, and refused to invent a project key it couldn’t find.</p>
-    <p><strong>Design authoring matters.</strong> The original button didn’t extract cleanly from Figma. A reworked version, with 6 variants instead of 49, did.</p>
+    <p><strong>Design authoring matters.</strong> The first button design didn’t extract cleanly from Figma. A reworked version, with 6 variants instead of 49, did.</p>
   </TextSection>
 
   <LessonList
