@@ -13,7 +13,7 @@ const captionId = "block-loading-caption";
 
 <figure class:list={[d["nc-diagram"], styles["nc-block-loading"]]} aria-labelledby={captionId}>
   <div class={styles["nc-block-loading__panels"]}>
-    <div class={d["nc-diagram__panel"]}>
+    <div class:list={[d["nc-diagram__panel"], styles["nc-block-loading__panel"]]}>
       <p class={d["nc-diagram__label"]}>Before</p>
       <div class:list={[d["nc-diagram__node"], styles["nc-block-loading__page"]]}>
         <span class={d["nc-diagram__kind"]}>Page</span>
@@ -21,15 +21,17 @@ const captionId = "block-loading-caption";
           {blocks.map((block) => <li class={d["nc-diagram__chip"]}>{block}</li>)}
         </ul>
       </div>
-      <p class={d["nc-diagram__kind"]}>Loads</p>
-      <ul class={d["nc-diagram__chips"]}>
-        <li class={d["nc-diagram__chip"]}>global.css</li>
-        <li class={d["nc-diagram__chip"]}>global.js</li>
-      </ul>
+      <div class={styles["nc-block-loading__group"]}>
+        <p class={d["nc-diagram__kind"]}>Loads</p>
+        <ul class={d["nc-diagram__chips"]}>
+          <li class={d["nc-diagram__chip"]}>global.css</li>
+          <li class={d["nc-diagram__chip"]}>global.js</li>
+        </ul>
+      </div>
       <p class={d["nc-diagram__text"]}>Code for every block, on every page.</p>
     </div>
 
-    <div class={d["nc-diagram__panel"]}>
+    <div class:list={[d["nc-diagram__panel"], styles["nc-block-loading__panel"]]}>
       <p class={d["nc-diagram__label"]}>Now</p>
       <div class:list={[d["nc-diagram__node"], styles["nc-block-loading__page"]]}>
         <span class={d["nc-diagram__kind"]}>Page</span>
@@ -37,21 +39,26 @@ const captionId = "block-loading-caption";
           {blocks.map((block) => <li class={d["nc-diagram__chip"]}>{block}</li>)}
         </ul>
       </div>
-      <p class={d["nc-diagram__kind"]}>Loads, preload, defer or async</p>
-      <ul class={d["nc-diagram__chips"]}>
-        <li class={d["nc-diagram__chip"]}>block-a.css</li>
-        <li class={d["nc-diagram__chip"]}>block-a.js</li>
-        <li class={d["nc-diagram__chip"]}>block-b.css</li>
-        <li class={d["nc-diagram__chip"]}>block-b.js</li>
-      </ul>
-      <ul class={d["nc-diagram__chips"]}>
-        <li class:list={[d["nc-diagram__chip"], d["nc-diagram__chip--dashed"]]}>global.css</li>
-        <li class:list={[d["nc-diagram__chip"], d["nc-diagram__chip--dashed"]]}>global.js</li>
-      </ul>
-      <p class={d["nc-diagram__text"]}>Only the blocks on the page, plus the legacy files until they’re removed.</p>
+      <div class={styles["nc-block-loading__group"]}>
+        <p class={d["nc-diagram__kind"]}>Loads, with preload, defer or async</p>
+        <ul class={d["nc-diagram__chips"]}>
+          <li class={d["nc-diagram__chip"]}>block-a.css</li>
+          <li class={d["nc-diagram__chip"]}>block-a.js</li>
+          <li class={d["nc-diagram__chip"]}>block-b.css</li>
+          <li class={d["nc-diagram__chip"]}>block-b.js</li>
+        </ul>
+      </div>
+      <div class={styles["nc-block-loading__group"]}>
+        <p class={d["nc-diagram__kind"]}>Still loaded, until legacy code is removed</p>
+        <ul class={d["nc-diagram__chips"]}>
+          <li class:list={[d["nc-diagram__chip"], d["nc-diagram__chip--dashed"]]}>global.css</li>
+          <li class:list={[d["nc-diagram__chip"], d["nc-diagram__chip--dashed"]]}>global.js</li>
+        </ul>
+      </div>
+      <p class={d["nc-diagram__text"]}>Only the blocks on the page, plus the legacy files for now.</p>
     </div>
   </div>
   <figcaption id={captionId} class={d["nc-diagram__caption"]}>
-    Per-block loading. Block names are placeholders; dashed files are legacy, still loaded for now.
+    Per-block loading. Block names are placeholders.
   </figcaption>
 </figure>

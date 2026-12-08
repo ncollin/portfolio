@@ -10,6 +10,18 @@
   align-items: stretch;
 }
 
+/* Vertical rhythm: generous space between groups (label, page, files,
+   summary), tight space inside a group (a label and its chips) */
+.nc-block-loading .nc-block-loading__panel {
+  gap: var(--nc-gap-lg);
+}
+
+.nc-block-loading__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-sm);
+}
+
 .nc-block-loading__page {
   gap: var(--nc-gap-sm);
 }
