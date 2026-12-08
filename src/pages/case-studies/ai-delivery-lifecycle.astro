@@ -15,6 +15,7 @@ import StepList from "@organisms/step-list/step-list.astro";
 import StepRow from "@molecules/step-row/step-row.astro";
 import LessonList from "@organisms/lesson-list/lesson-list.astro";
 import LessonBlock from "@molecules/lesson-block/lesson-block.astro";
+import GatePipeline from "./_components/gate-pipeline/gate-pipeline.astro";
 
 const headline = "Bringing AI agents into the whole delivery lifecycle";
 ---
@@ -56,6 +57,7 @@ const headline = "Bringing AI agents into the whole delivery lifecycle";
   <TextSection id="context" index="01" title="Context">
     <p>The question wasn’t “can AI write a button?” It was whether a team could really work this way, and what has to be true first.</p>
     <p>I built a small orchestrator that simulates where each step would happen: a spec marked ready in Confluence, pipelines running as containers, proposals written as Jira items and pull requests. At every gate, a person approves, asks for changes or blocks the run.</p>
+    <GatePipeline slot="figure" />
   </TextSection>
 
   <CardGrid

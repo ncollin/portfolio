@@ -1,0 +1,190 @@
+/* Mobile first: gates stack vertically, joined by a line on their left.
+   From lg: one row of five, joined by a line between them (five columns
+   need the room, especially in bold's uppercase display face). */
+
+.nc-gate-pipeline {
+  --_connector: var(--nc-gap-md);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-lg);
+  margin: 0;
+  /* Gate names wrap between words only, never mid-word */
+  overflow-wrap: normal;
+}
+
+.nc-gate-pipeline__gates {
+  display: grid;
+  gap: var(--_connector);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Stacked: one compact line per gate (index, name, status). Row: a card. */
+.nc-gate-pipeline__gate {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--nc-gap-md);
+  row-gap: var(--nc-gap-xs);
+  padding: var(--nc-padding-md) var(--nc-padding-lg);
+  background-color: var(--nc-color-background-container);
+  border: var(--nc-border-width-default) solid var(--nc-color-border-action);
+  border-radius: var(--nc-border-radius-md);
+  box-shadow: var(--nc-shadow-offset-default) var(--nc-shadow-offset-default)
+    var(--nc-shadow-blur) var(--nc-shadow-color);
+}
+
+/* Connector to the next gate */
+.nc-gate-pipeline__gate:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: var(--nc-padding-lg);
+  block-size: var(--_connector);
+  border-inline-start: var(--nc-border-width-default) solid var(--nc-color-border-default);
+}
+
+/* Not built yet: dashed outline, no shadow */
+.nc-gate-pipeline__gate--next {
+  background-color: transparent;
+  border-style: dashed;
+  border-color: var(--nc-color-border-default);
+  box-shadow: none;
+}
+
+.nc-gate-pipeline__gate--next:not(:last-child)::after,
+.nc-gate-pipeline__gate:has(+ .nc-gate-pipeline__gate--next)::after {
+  border-inline-start-style: dashed;
+}
+
+.nc-gate-pipeline__index,
+.nc-gate-pipeline__status,
+.nc-gate-pipeline__label {
+  margin: 0;
+  font-family: var(--nc-font-family-label);
+  font-size: var(--nc-font-size-label);
+  font-weight: var(--nc-font-weight-label);
+  line-height: var(--nc-line-height-label);
+  letter-spacing: var(--nc-letter-spacing-label);
+  text-transform: var(--nc-text-transform-label);
+}
+
+.nc-gate-pipeline__index {
+  color: var(--nc-color-text-secondary);
+}
+
+.nc-gate-pipeline__name {
+  color: var(--nc-color-text-primary);
+  font-family: var(--nc-font-family-heading-3);
+  font-size: var(--nc-font-size-body);
+  font-weight: var(--nc-font-weight-heading-3);
+  line-height: var(--nc-line-height-body);
+  letter-spacing: var(--nc-letter-spacing-heading-3);
+  text-transform: var(--nc-text-transform-heading-3);
+}
+
+.nc-gate-pipeline__status {
+  margin-inline-start: auto;
+  color: var(--nc-color-text-accent);
+}
+
+.nc-gate-pipeline__gate--next .nc-gate-pipeline__status {
+  color: var(--nc-color-text-secondary);
+}
+
+.nc-gate-pipeline__panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--nc-min-width-column)), 1fr));
+  gap: var(--nc-gap-md);
+}
+
+.nc-gate-pipeline__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-sm);
+  padding: var(--nc-padding-lg);
+  border: var(--nc-border-width-default) solid var(--nc-color-border-default);
+  border-radius: var(--nc-border-radius-md);
+}
+
+.nc-gate-pipeline__label {
+  color: var(--nc-color-text-accent);
+}
+
+.nc-gate-pipeline__flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--nc-gap-sm);
+  margin: 0;
+  color: var(--nc-color-text-primary);
+  font-family: var(--nc-font-family-heading-3);
+  font-size: var(--nc-font-size-body);
+  font-weight: var(--nc-font-weight-heading-3);
+  line-height: var(--nc-line-height-body);
+  text-transform: var(--nc-text-transform-heading-3);
+}
+
+.nc-gate-pipeline__arrow {
+  color: var(--nc-color-text-accent);
+}
+
+.nc-gate-pipeline__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-xs);
+  margin: 0;
+  padding-inline-start: var(--nc-padding-lg);
+  color: var(--nc-color-text-secondary);
+  font-family: var(--nc-font-family-body);
+  font-size: var(--nc-font-size-body);
+  line-height: var(--nc-line-height-body);
+}
+
+.nc-gate-pipeline__list strong {
+  color: var(--nc-color-text-primary);
+  font-family: var(--nc-font-family-heading-3);
+  font-weight: var(--nc-font-weight-heading-3);
+}
+
+.nc-gate-pipeline__caption {
+  max-inline-size: var(--nc-max-width-prose);
+  color: var(--nc-color-text-secondary);
+  font-family: var(--nc-font-family-label);
+  font-size: var(--nc-font-size-label);
+  line-height: var(--nc-line-height-label);
+  letter-spacing: var(--nc-letter-spacing-label);
+}
+
+@media (min-width: 64em) {
+  .nc-gate-pipeline__gates {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .nc-gate-pipeline__gate {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+
+  .nc-gate-pipeline__status {
+    margin-inline-start: 0;
+  }
+
+  .nc-gate-pipeline__gate:not(:last-child)::after {
+    inset-block-start: 50%;
+    inset-inline-start: 100%;
+    inline-size: var(--_connector);
+    block-size: 0;
+    border-inline-start: 0;
+    border-block-start: var(--nc-border-width-default) solid var(--nc-color-border-default);
+  }
+
+  .nc-gate-pipeline__gate--next:not(:last-child)::after,
+  .nc-gate-pipeline__gate:has(+ .nc-gate-pipeline__gate--next)::after {
+    border-block-start-style: dashed;
+  }
+}
