@@ -52,7 +52,7 @@
   --nc-font-family-body: var(--nc-font-family-plex-sans);
   --nc-font-family-lead: var(--nc-font-family-plex-sans);
   --nc-font-family-heading-3: var(--nc-font-family-plex-sans);
-  --nc-font-family-heading-2: var(--nc-font-family-plex-mono);
+  --nc-font-family-heading-2: var(--nc-font-family-plex-sans);
   --nc-font-family-heading-1: var(--nc-font-family-plex-sans);
   --nc-font-family-display: var(--nc-font-family-plex-sans);
   --nc-font-family-data-lg: var(--nc-font-family-plex-mono);
@@ -62,7 +62,7 @@
   --nc-font-weight-body: var(--nc-font-weight-400);
   --nc-font-weight-lead: var(--nc-font-weight-400);
   --nc-font-weight-heading-3: var(--nc-font-weight-600);
-  --nc-font-weight-heading-2: var(--nc-font-weight-500);
+  --nc-font-weight-heading-2: var(--nc-font-weight-600);
   --nc-font-weight-heading-1: var(--nc-font-weight-600);
   --nc-font-weight-display: var(--nc-font-weight-600);
   --nc-font-weight-data-lg: var(--nc-font-weight-600);
@@ -72,7 +72,7 @@
   --nc-font-size-body: var(--nc-font-size-17);
   --nc-font-size-lead: var(--nc-scale-font-size-lead);
   --nc-font-size-heading-3: var(--nc-scale-font-size-heading-3);
-  --nc-font-size-heading-2: var(--nc-font-size-13);
+  --nc-font-size-heading-2: var(--nc-scale-font-size-heading-2);
   --nc-font-size-heading-1: var(--nc-scale-font-size-heading-1);
   --nc-font-size-display: var(--nc-scale-font-size-display);
   --nc-font-size-data-lg: var(--nc-scale-font-size-data-lg);
@@ -82,7 +82,7 @@
   --nc-line-height-body: var(--nc-line-height-28);
   --nc-line-height-lead: var(--nc-scale-line-height-lead);
   --nc-line-height-heading-3: var(--nc-scale-line-height-heading-3);
-  --nc-line-height-heading-2: var(--nc-line-height-20);
+  --nc-line-height-heading-2: var(--nc-scale-line-height-heading-2);
   --nc-line-height-heading-1: var(--nc-scale-line-height-heading-1);
   --nc-line-height-display: var(--nc-scale-line-height-display);
   --nc-line-height-data-lg: var(--nc-scale-line-height-data-lg);
@@ -92,7 +92,7 @@
   --nc-letter-spacing-body: var(--nc-letter-spacing-0);
   --nc-letter-spacing-lead: var(--nc-letter-spacing-0);
   --nc-letter-spacing-heading-3: var(--nc-letter-spacing-0);
-  --nc-letter-spacing-heading-2: var(--nc-letter-spacing-1);
+  --nc-letter-spacing-heading-2: var(--nc-letter-spacing-0);
   --nc-letter-spacing-heading-1: var(--nc-letter-spacing-minus-1);
   --nc-letter-spacing-display: var(--nc-letter-spacing-minus-1);
   --nc-letter-spacing-data-lg: var(--nc-letter-spacing-0);
@@ -102,7 +102,7 @@
   --nc-text-transform-body: var(--nc-text-transform-none);
   --nc-text-transform-lead: var(--nc-text-transform-none);
   --nc-text-transform-heading-3: var(--nc-text-transform-none);
-  --nc-text-transform-heading-2: var(--nc-text-transform-uppercase);
+  --nc-text-transform-heading-2: var(--nc-text-transform-none);
   --nc-text-transform-heading-1: var(--nc-text-transform-none);
   --nc-text-transform-display: var(--nc-text-transform-none);
   --nc-text-transform-data-lg: var(--nc-text-transform-none);

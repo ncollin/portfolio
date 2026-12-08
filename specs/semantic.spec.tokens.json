@@ -233,7 +233,7 @@
       },
       "heading-2": {
         "$type": "fontFamily",
-        "$value": "{font-family.plex-mono}"
+        "$value": "{font-family.plex-sans}"
       },
       "heading-1": {
         "$type": "fontFamily",
@@ -275,7 +275,7 @@
       },
       "heading-2": {
         "$type": "fontWeight",
-        "$value": "{font-weight.500}"
+        "$value": "{font-weight.600}"
       },
       "heading-1": {
         "$type": "fontWeight",
@@ -317,7 +317,7 @@
       },
       "heading-2": {
         "$type": "dimension",
-        "$value": "{font-size.13}"
+        "$value": "{scale.font.size.heading-2}"
       },
       "heading-1": {
         "$type": "dimension",
@@ -360,7 +360,7 @@
     },
     "heading-2": {
       "$type": "dimension",
-      "$value": "{line-height.20}"
+      "$value": "{scale.line-height.heading-2}"
     },
     "heading-1": {
       "$type": "dimension",
@@ -402,7 +402,7 @@
     },
     "heading-2": {
       "$type": "dimension",
-      "$value": "{letter-spacing.1}"
+      "$value": "{letter-spacing.0}"
     },
     "heading-1": {
       "$type": "dimension",
@@ -444,7 +444,7 @@
     },
     "heading-2": {
       "$type": "textTransform",
-      "$value": "{text-transform.uppercase}"
+      "$value": "{text-transform.none}"
     },
     "heading-1": {
       "$type": "textTransform",
