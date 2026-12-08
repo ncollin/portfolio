@@ -1,0 +1,62 @@
+---
+// One-off illustration for the AI delivery case study, not a design system component.
+// Facts only from the case study text: five gates, three live, a person
+// decides at every gate, and every run is kept as evidence.
+import styles from "./gate-pipeline.module.css";
+
+const gates = [
+  { name: "Initiative", live: true },
+  { name: "Stories", live: true },
+  { name: "Design", live: true },
+  { name: "Technical approach", live: false },
+  { name: "Pull request", live: false },
+];
+
+const decisions = [
+  { action: "Approve", result: "the run moves to the next gate" },
+  { action: "Ask for changes", result: "the agent revises its proposal" },
+  { action: "Block", result: "the run stops" },
+];
+
+const evidence = ["Exact prompt", "Commit of every repository read", "Every review", "Context fingerprint"];
+const captionId = "gate-pipeline-caption";
+---
+
+<figure class={styles["nc-gate-pipeline"]} aria-labelledby={captionId}>
+  <ol class={styles["nc-gate-pipeline__gates"]}>
+    {gates.map((gate, index) => (
+      <li class:list={[styles["nc-gate-pipeline__gate"], !gate.live && styles["nc-gate-pipeline__gate--next"]]}>
+        <span class={styles["nc-gate-pipeline__index"]}>Gate {index + 1}</span>
+        <span class={styles["nc-gate-pipeline__name"]}>{gate.name}</span>
+        <span class={styles["nc-gate-pipeline__status"]}>{gate.live ? "Live" : "Next"}</span>
+      </li>
+    ))}
+  </ol>
+
+  <div class={styles["nc-gate-pipeline__panels"]}>
+    <div class={styles["nc-gate-pipeline__panel"]}>
+      <p class={styles["nc-gate-pipeline__label"]}>At every gate</p>
+      <p class={styles["nc-gate-pipeline__flow"]}>
+        <span>Agent proposes</span>
+        <span class={styles["nc-gate-pipeline__arrow"]} aria-hidden="true">→</span>
+        <span>Person decides</span>
+      </p>
+      <ul class={styles["nc-gate-pipeline__list"]}>
+        {decisions.map((decision) => (
+          <li><strong>{decision.action}:</strong> {decision.result}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class={styles["nc-gate-pipeline__panel"]}>
+      <p class={styles["nc-gate-pipeline__label"]}>Kept from every run</p>
+      <ul class={styles["nc-gate-pipeline__list"]}>
+        {evidence.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <figcaption id={captionId} class={styles["nc-gate-pipeline__caption"]}>
+    The five review gates, from initiative to pull request. The first three run live; the agent never decides.
+  </figcaption>
+</figure>

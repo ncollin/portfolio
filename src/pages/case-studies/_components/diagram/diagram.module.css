@@ -1,0 +1,113 @@
+/* Shared pieces for the one-off case study figures: frame, labels, nodes,
+   caption. Token-only, so every figure follows the brand toggle. */
+
+.nc-diagram {
+  /* Lines need more contrast than spec's subtle default border */
+  --_line-color: var(--nc-color-text-tertiary);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-md);
+  margin: var(--nc-gap-sm) 0 0;
+  overflow-wrap: normal;
+}
+
+.nc-diagram__label,
+.nc-diagram__kind,
+.nc-diagram__chip {
+  margin: 0;
+  font-family: var(--nc-font-family-label);
+  font-size: var(--nc-font-size-label);
+  font-weight: var(--nc-font-weight-label);
+  line-height: var(--nc-line-height-label);
+  letter-spacing: var(--nc-letter-spacing-label);
+  text-transform: var(--nc-text-transform-label);
+}
+
+.nc-diagram__label {
+  color: var(--nc-color-text-accent);
+}
+
+.nc-diagram__kind {
+  color: var(--nc-color-text-secondary);
+}
+
+.nc-diagram__name {
+  margin: 0;
+  color: var(--nc-color-text-primary);
+  font-family: var(--nc-font-family-heading-3);
+  font-size: var(--nc-font-size-body);
+  font-weight: var(--nc-font-weight-heading-3);
+  line-height: var(--nc-line-height-body);
+  letter-spacing: var(--nc-letter-spacing-heading-3);
+  text-transform: var(--nc-text-transform-heading-3);
+}
+
+.nc-diagram__text {
+  margin: 0;
+  color: var(--nc-color-text-secondary);
+  font-family: var(--nc-font-family-body);
+  font-size: var(--nc-font-size-body);
+  line-height: var(--nc-line-height-body);
+}
+
+/* Main node: the system's card look */
+.nc-diagram__node {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-xs);
+  padding: var(--nc-padding-md) var(--nc-padding-lg);
+  background-color: var(--nc-color-background-container);
+  border: var(--nc-border-width-default) solid var(--nc-color-border-action);
+  border-radius: var(--nc-border-radius-md);
+  box-shadow: var(--nc-shadow-offset-default) var(--nc-shadow-offset-default)
+    var(--nc-shadow-blur) var(--nc-shadow-color);
+}
+
+/* Secondary or partial: dashed, flat */
+.nc-diagram__node--dashed {
+  background-color: transparent;
+  border-style: dashed;
+  border-color: var(--_line-color);
+  box-shadow: none;
+}
+
+/* Panel: plain frame grouping several pieces */
+.nc-diagram__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-sm);
+  padding: var(--nc-padding-lg);
+  border: var(--nc-border-width-default) solid var(--nc-color-border-default);
+  border-radius: var(--nc-border-radius-md);
+}
+
+.nc-diagram__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nc-gap-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-diagram__chip {
+  padding: var(--nc-padding-xs) var(--nc-padding-sm);
+  color: var(--nc-color-text-primary);
+  border: var(--nc-border-width-default) solid var(--nc-color-border-action);
+  border-radius: var(--nc-border-radius-sm);
+}
+
+.nc-diagram__chip--dashed {
+  color: var(--nc-color-text-secondary);
+  border-style: dashed;
+  border-color: var(--_line-color);
+}
+
+.nc-diagram__caption {
+  color: var(--nc-color-text-secondary);
+  font-family: var(--nc-font-family-label);
+  font-size: var(--nc-font-size-label);
+  line-height: var(--nc-line-height-label);
+  letter-spacing: var(--nc-letter-spacing-label);
+}

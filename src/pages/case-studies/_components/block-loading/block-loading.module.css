@@ -1,0 +1,21 @@
+/* Side by side only when the figure itself has room: it lives in the step
+   row's description column, whose width depends on more than the viewport. */
+.nc-block-loading {
+  container-type: inline-size;
+}
+
+.nc-block-loading__panels {
+  display: grid;
+  gap: var(--nc-gap-md);
+  align-items: stretch;
+}
+
+.nc-block-loading__page {
+  gap: var(--nc-gap-sm);
+}
+
+@container (min-width: 56rem) {
+  .nc-block-loading__panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

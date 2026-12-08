@@ -1,0 +1,45 @@
+---
+// One-off illustration for the Tecsys case study.
+// Facts from the text: Figma design decisions connected to tokens (one
+// primitive layer, 100+) and the Lit component library (~30 components),
+// shipped as a versioned npm package; three products, one built entirely
+// on the system, two adopting it incrementally. Products are unnamed.
+import d from "../diagram/diagram.module.css";
+import styles from "./tecsys-system.module.css";
+
+const chain = [
+  { kind: "Figma", name: "Design decisions" },
+  { kind: "100+ tokens", name: "One primitive layer" },
+  { kind: "~30 components", name: "Lit component library" },
+  { kind: "Versioned npm package", name: "Each team upgrades when ready" },
+];
+const products = [
+  { name: "Product 1", text: "Built entirely on the system", full: true },
+  { name: "Product 2", text: "Adopting it incrementally", full: false },
+  { name: "Product 3", text: "Adopting it incrementally", full: false },
+];
+const captionId = "tecsys-system-caption";
+---
+
+<figure class={d["nc-diagram"]} aria-labelledby={captionId}>
+  <ol class={styles["nc-tecsys-system__chain"]}>
+    {chain.map((step) => (
+      <li class:list={[d["nc-diagram__node"], styles["nc-tecsys-system__step"]]}>
+        <span class={d["nc-diagram__kind"]}>{step.kind}</span>
+        <span class={d["nc-diagram__name"]}>{step.name}</span>
+      </li>
+    ))}
+  </ol>
+  <p class:list={[d["nc-diagram__label"], styles["nc-tecsys-system__fan"]]}>Used by three products</p>
+  <ul class={styles["nc-tecsys-system__products"]}>
+    {products.map((product) => (
+      <li class:list={[d["nc-diagram__node"], !product.full && d["nc-diagram__node--dashed"]]}>
+        <span class={d["nc-diagram__name"]}>{product.name}</span>
+        <span class={d["nc-diagram__text"]}>{product.text}</span>
+      </li>
+    ))}
+  </ul>
+  <figcaption id={captionId} class={d["nc-diagram__caption"]}>
+    From Figma to three products. Dashed: products replacing legacy UI with system components as opportunities came up.
+  </figcaption>
+</figure>

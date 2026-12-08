@@ -23,11 +23,17 @@
   text-transform: var(--nc-text-transform-label);
 }
 
-.nc-footer__note {
-  max-inline-size: 60ch;
-  margin: 0;
-  color: var(--nc-color-text-tertiary);
-  font-family: var(--nc-font-family-body);
-  font-size: var(--nc-font-size-label);
-  line-height: var(--nc-line-height-body);
+/* Built with + analytics notice, stacked. Right-aligned once the row
+   has room to keep them beside the copyright line. */
+.nc-footer__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-xs);
+}
+
+@media (min-width: 48em) {
+  .nc-footer__meta {
+    align-items: flex-end;
+    text-align: end;
+  }
 }

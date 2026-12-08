@@ -1,0 +1,63 @@
+/* Mobile first: the chain stacks with down connectors. From lg: one row
+   of four with side connectors. Products: a grid below. */
+
+.nc-tecsys-system__chain {
+  --_connector: var(--nc-gap-md);
+
+  display: grid;
+  gap: var(--_connector);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-tecsys-system__step {
+  position: relative;
+}
+
+.nc-tecsys-system__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: var(--nc-padding-lg);
+  block-size: var(--_connector);
+  border-inline-start: var(--nc-border-width-default) solid var(--_line-color);
+}
+
+/* "Used by" sits on the connector from the package down to the products */
+.nc-tecsys-system__fan {
+  padding-inline-start: var(--nc-padding-lg);
+  border-inline-start: var(--nc-border-width-default) solid var(--_line-color);
+  margin-inline-start: var(--nc-padding-lg);
+  padding-block: var(--nc-padding-sm);
+}
+
+.nc-tecsys-system__products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--nc-min-width-column)), 1fr));
+  gap: var(--nc-gap-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64em) {
+  .nc-tecsys-system__chain {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .nc-tecsys-system__step:not(:last-child)::after {
+    inset-block-start: 50%;
+    inset-inline-start: 100%;
+    inline-size: var(--_connector);
+    block-size: 0;
+    border-inline-start: 0;
+    border-block-start: var(--nc-border-width-default) solid var(--_line-color);
+  }
+
+  /* From the last step (the package), down to the products */
+  .nc-tecsys-system__fan {
+    margin-inline-start: auto;
+    inline-size: calc((100% - 3 * var(--nc-gap-md)) / 4 - var(--nc-padding-lg));
+  }
+}

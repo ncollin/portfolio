@@ -1,0 +1,57 @@
+---
+// One-off illustration for the platform modernization case study.
+// Facts from the text: one global CSS and JS file used to load on every
+// page; now each block loads its own files, with a loading layer applying
+// preload, defer or async per file, and the legacy globals still load
+// alongside until legacy code is removed. Block names are placeholders.
+import d from "../diagram/diagram.module.css";
+import styles from "./block-loading.module.css";
+
+const blocks = ["Block A", "Block B"];
+const captionId = "block-loading-caption";
+---
+
+<figure class:list={[d["nc-diagram"], styles["nc-block-loading"]]} aria-labelledby={captionId}>
+  <div class={styles["nc-block-loading__panels"]}>
+    <div class={d["nc-diagram__panel"]}>
+      <p class={d["nc-diagram__label"]}>Before</p>
+      <div class:list={[d["nc-diagram__node"], styles["nc-block-loading__page"]]}>
+        <span class={d["nc-diagram__kind"]}>Page</span>
+        <ul class={d["nc-diagram__chips"]}>
+          {blocks.map((block) => <li class={d["nc-diagram__chip"]}>{block}</li>)}
+        </ul>
+      </div>
+      <p class={d["nc-diagram__kind"]}>Loads</p>
+      <ul class={d["nc-diagram__chips"]}>
+        <li class={d["nc-diagram__chip"]}>global.css</li>
+        <li class={d["nc-diagram__chip"]}>global.js</li>
+      </ul>
+      <p class={d["nc-diagram__text"]}>Code for every block, on every page.</p>
+    </div>
+
+    <div class={d["nc-diagram__panel"]}>
+      <p class={d["nc-diagram__label"]}>Now</p>
+      <div class:list={[d["nc-diagram__node"], styles["nc-block-loading__page"]]}>
+        <span class={d["nc-diagram__kind"]}>Page</span>
+        <ul class={d["nc-diagram__chips"]}>
+          {blocks.map((block) => <li class={d["nc-diagram__chip"]}>{block}</li>)}
+        </ul>
+      </div>
+      <p class={d["nc-diagram__kind"]}>Loads, preload, defer or async</p>
+      <ul class={d["nc-diagram__chips"]}>
+        <li class={d["nc-diagram__chip"]}>block-a.css</li>
+        <li class={d["nc-diagram__chip"]}>block-a.js</li>
+        <li class={d["nc-diagram__chip"]}>block-b.css</li>
+        <li class={d["nc-diagram__chip"]}>block-b.js</li>
+      </ul>
+      <ul class={d["nc-diagram__chips"]}>
+        <li class:list={[d["nc-diagram__chip"], d["nc-diagram__chip--dashed"]]}>global.css</li>
+        <li class:list={[d["nc-diagram__chip"], d["nc-diagram__chip--dashed"]]}>global.js</li>
+      </ul>
+      <p class={d["nc-diagram__text"]}>Only the blocks on the page, plus the legacy files until they’re removed.</p>
+    </div>
+  </div>
+  <figcaption id={captionId} class={d["nc-diagram__caption"]}>
+    Per-block loading. Block names are placeholders; dashed files are legacy, still loaded for now.
+  </figcaption>
+</figure>
