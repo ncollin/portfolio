@@ -22,18 +22,3 @@
   letter-spacing: var(--nc-letter-spacing-label);
   text-transform: var(--nc-text-transform-label);
 }
-
-/* Built with + analytics notice, stacked. Right-aligned once the row
-   has room to keep them beside the copyright line. */
-.nc-footer__meta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--nc-gap-xs);
-}
-
-@media (min-width: 48em) {
-  .nc-footer__meta {
-    align-items: flex-end;
-    text-align: end;
-  }
-}
