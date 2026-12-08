@@ -47,9 +47,9 @@ const previews = [
   },
   {
     file: "ai-delivery-lifecycle",
-    label: "CASE STUDY 01 / NURUN",
+    label: "CASE STUDY 01 / PERSONAL PROJECT",
     lines: ["Bringing AI agents into", "the whole delivery", "lifecycle"],
-    detail: "AI AGENTS / DOCUMENTATION / DELIVERY",
+    detail: "AI AGENTS / REVIEW GATES / EVIDENCE",
   },
   {
     file: "tecsys-design-practice",

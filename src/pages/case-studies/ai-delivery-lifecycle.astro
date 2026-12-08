@@ -24,9 +24,9 @@ const headline = "Bringing AI agents into the whole delivery lifecycle";
   headline={headline}
   datePublished="2026-12-07T12:00:00-05:00"
   title="Bringing AI agents into the whole delivery lifecycle · Nico Collin"
-  description="How I’m testing AI agents across the software delivery lifecycle at Nurun, from specs to Jira backlog to shipped tickets, and the documentation they need to work well."
+  description="A personal proof of concept: AI agents propose, people approve, from initiative to stories to component design, with every run kept as evidence."
   image="/assets/social/ai-delivery-lifecycle.png"
-  imageAlt="Bringing AI agents into the whole delivery lifecycle - a Nurun case study by Nico Collin."
+  imageAlt="Bringing AI agents into the whole delivery lifecycle - a personal case study by Nico Collin."
   brand="spec"
 >
   <Link variant="standalone" size="md" href="/#work">
@@ -35,86 +35,86 @@ const headline = "Bringing AI agents into the whole delivery lifecycle";
   </Link>
   <Hero
     variant="page"
-    eyebrow="Case study 01 · Nurun · 2026 · In progress"
+    eyebrow="Case study 01 · Personal project · 2026 · In progress"
     title={headline}
-    lead="AI assistants already help each developer write code faster. I wanted to know what happens when agents take part in the whole delivery flow, from specs to backlog to shipped tickets, and what a team has to put in place first. I’m testing it on a real project: bringing our component library back in sync with the design system."
+    lead="AI already helps each developer write code faster. On my own time, I built a proof of concept to test something bigger: agents that take part in the whole delivery flow, from spec to stories to design, with a person approving every step."
   />
 
   <FactsStrip>
-    <Fact label="Role" value="Frontend tech lead, driving AI adoption across 3 squads" />
-    <Fact label="Tools" value="GitHub Copilot, shared prompts and skills, MCP servers including Figma’s, Jira, Docusaurus" />
-    <Fact label="Test project" value="Refactoring the component library to parity with the Figma design system" />
-    <Fact label="Status" value="Proof of concept, in progress" />
+    <Fact label="Role" value="Solo project: designed the flow, built it, reviewed every gate" />
+    <Fact label="Tools" value="Claude Code, Docker, TypeScript, Figma, Spectacular" />
+    <Fact label="Test case" value="A button component from a real library refactoring" />
+    <Fact label="Status" value="Proof of concept, 3 of 5 gates running live" />
   </FactsStrip>
 
   <StatsStrip>
-    <Stat value="5" caption="stages covered, from specs to iteration" />
-    <Stat value="1" caption="source of truth for developers and agents" />
-    <Stat value="3" caption="squad leads co-writing the missing docs" />
+    <Stat value="3/5" caption="review gates running live, from initiative to design" />
+    <Stat value="4" caption="agent roles, each mirroring the person who reviews it" />
+    <Stat value="0→5" caption="enablers proposed once the agent had a skill, not just a role" />
   </StatsStrip>
 
   <TextSection id="context" index="01" title="Context">
-    <p>For about a year, I used AI mostly as a pair programmer in my editor, and the team does the same with GitHub Copilot. The gains were real but local: one developer, one file, one task at a time.</p>
-    <p>Much of the cost of delivery sits elsewhere: turning specs into tickets, giving each person the right context, and following conventions nobody wrote down. I wanted to see how far agents could take that part, and to make it work for the whole team, not just for coding.</p>
-    <p>I needed a real, well-bounded project to test it on. The component library from <Link variant="inline" href="/case-studies/component-library">case study 02</Link> was a natural fit: it predates the design system, and closing that gap is work the team needs anyway.</p>
+    <p>The question wasn’t “can AI write a button?” It was whether a team could really work this way, and what has to be true first.</p>
+    <p>I built a small orchestrator that simulates where each step would happen: a spec marked ready in Confluence, pipelines running as containers, proposals written as Jira items and pull requests. At every gate, a person approves, asks for changes or blocks the run.</p>
   </TextSection>
 
   <CardGrid
     id="challenges"
     index="02"
     title="Challenges"
-    intro="The models were the easy part. The context around them was not."
+    intro="The model was rarely the problem. The context around it was."
   >
-    <InfoCard tag="01" title="Knowledge nobody wrote down"
-      text="Existing docs covered architecture decisions, not how to actually write code on the project. Agents can’t guess what developers learned by asking around." />
-    <InfoCard tag="02" title="Design and code had drifted"
-      text="The library was highly customizable and built before the design system, so Figma and code no longer matched. Agents need reliable design data to work from." />
-    <InfoCard tag="03" title="No dedicated time"
-      text="Client work still comes first, and the design system isn’t always a priority for designers. The experiment had to pay for itself quickly." />
+    <InfoCard tag="01" title="Guidance nobody could trust"
+      text="The AI instructions repeated the same rules in four files, and one taught a test convention the QA team had already replaced." />
+    <InfoCard tag="02" title="Too little context, or too much"
+      text="The first agent couldn’t see the code or the standards. Mounting everything would have made its output impossible to explain." />
+    <InfoCard tag="03" title="Runs you can’t compare"
+      text="With overwritten outputs and the model on “auto”, nobody could tell whether a better result came from the guidance or from luck." />
   </CardGrid>
 
   <StepList
     id="approach"
     index="03"
     title="Approach"
-    intro="I treated context as the real product: the better the inputs, the further agents can go on their own."
+    intro="Four principles, each one learned by running the flow."
   >
-    <StepRow number="01" title="Start with the tools the team already has">
-      <p>Rather than adding a new platform, I built on GitHub Copilot, which the whole team uses. I write shared prompts and skills for documentation and low-level coding, and connect MCP servers such as Figma’s so agents can read designs directly.</p>
+    <StepRow number="01" title="An agent’s role mirrors its reviewer">
+      <p>Four roles: Product Owner, Frontend Tech Lead, Senior Frontend Developer and QA. One rule for all of them: the agent never decides. When context is missing, it carries on and flags every gap.</p>
     </StepRow>
-    <StepRow number="02" title="Make Figma the data, not just the picture">
-      <p>I’m pushing for a quality design system in Figma as the single source of truth. Agents extract its data to refactor the library to parity, and later to go from Figma mockups straight to code that uses the design system.</p>
+    <StepRow number="02" title="One source of standards, for people and agents">
+      <p>Rules moved out of agent-only files into the developer portal, each with an ID, a status, a way to verify it and do/don’t examples. Duplicated guidance goes stale without anyone noticing, and agents follow whichever copy they load.</p>
     </StepRow>
-    <StepRow number="03" title="Write the context down, once">
-      <p><strong>One place for each kind of knowledge.</strong> Architecture and conventions live in the documentation portal. How-tos and commands live in the README next to the code. Agent and skill files point to both instead of copying them, and Storybook covers tokens, icons and component examples.</p>
-      <p><strong>A workshop with the squad leads.</strong> I can’t write it all alone, so I ran a full-day workshop with the three squad leads to list the gaps and the key guidance. They own parts of the writing, and I finalize the docs with AI. The goal is a shared knowledge base the leads grow with me.</p>
+    <StepRow number="03" title="Every run is evidence">
+      <p>Each run keeps its exact prompt, the commit of every repository it read, and every review. A context fingerprint spots identical runs, so normal variation is measured before any change gets the credit.</p>
     </StepRow>
-    <StepRow number="04" title="Run the full loop">
-      <p>From documented PRDs and specs, an agent builds the Jira backlog of initiatives, epics and stories, organizes a sprint, then picks up tickets and iterates on them.</p>
-      <p><strong>Same bar as everyone.</strong> The output goes through the same pull request reviews and CI gates as any other change.</p>
-    </StepRow>
-    <StepRow number="05" title="Turn the experiment into team assets">
-      <p>Each step of the proof of concept leaves something reusable behind: documentation, prompts and skills that future AI-assisted features can start from, for the whole team and not just one developer.</p>
+    <StepRow number="04" title="Follow the team’s lifecycle, not the agent’s">
+      <p>My first design wrote stories from the component spec: waterfall, and pulled toward code. The gates now match how teams work: initiative, stories, design, technical approach, pull request.</p>
     </StepRow>
   </StepList>
 
+  <TextSection id="outcome" index="04" title="Outcome so far">
+    <p><strong>Planning to design, live.</strong> The initiative, the stories and the design gate run end to end. Gate 3 produced 27 accessibility requirements traced into the component spec, and every contrast ratio I checked by hand was right.</p>
+    <p><strong>Measured, not guessed.</strong> Four runs with identical context gave the same Jira description. Asked to fix three points, the agent changed only those, and refused to invent a project key it couldn’t find.</p>
+    <p><strong>Design authoring matters.</strong> The original button didn’t extract cleanly from Figma. A reworked version, with 6 variants instead of 49, did.</p>
+  </TextSection>
+
   <LessonList
     id="lessons"
-    index="04"
-    title="What I’m learning so far"
-    intro="The work is still in progress, but a few lessons are already clear."
+    index="05"
+    title="What I’m learning"
+    intro="Next up: the technical approach and the pull request gates."
   >
     <LessonBlock
-      statement="Context is the bottleneck, not the model."
-      support="Most of the effort so far has gone into writing down what the team knew implicitly. Agents are only as good as the documentation and design data they’re given."
+      statement="Most problems are context problems."
+      support="When the agent got it wrong, the fix was almost always in what it could read, not in how the prompt was worded."
     />
     <LessonBlock
-      statement="Docs for agents are docs for people."
-      support="The rules I write so agents follow conventions are the same ones new developers were missing. Every gap closed for AI helps the team too."
+      statement="The role gives judgment, the skill gives the shape."
+      support="With a role alone, the agent wrote good content in the wrong form. A skill fixed the form without losing the content."
     />
     <LessonBlock
-      statement="Test on real work with a clear finish line."
-      support="Parity with the design system is easy to check, so it’s easy to judge what the agents actually delivered."
+      statement="Recording a gap is a result."
+      support="Halfway through, I caught myself perfecting details. “The whole flow first” kept the POC on its real question."
     />
   </LessonList>
 
