@@ -119,7 +119,7 @@
 .nc-gate-pipeline__flow {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: var(--nc-gap-sm);
   margin: 0;
   color: var(--nc-color-text-primary);
@@ -131,6 +131,7 @@
 }
 
 .nc-gate-pipeline__arrow {
+  display: inline-flex;
   color: var(--nc-color-text-accent);
 }
 
