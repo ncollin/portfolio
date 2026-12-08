@@ -18,7 +18,9 @@
 /* Mobile first: each stat is one compact row, value beside its caption,
    so three stats don't take a full screen before the content starts.
    The value column has a fixed width (in the value's own em) so the
-   captions line up from one cell to the next. */
+   captions line up from one cell to the next, with the number
+   right-aligned in it: the gap to the caption stays the same whatever
+   the value's length. */
 .nc-stats-strip.nc-stats-strip > * {
   flex-direction: row;
   align-items: center;
@@ -28,7 +30,8 @@
 
 .nc-stats-strip > * > :first-child {
   flex: 0 0 auto;
-  min-inline-size: 2.4em;
+  justify-content: flex-end;
+  min-inline-size: 2.5em;
 }
 
 /* From md: back to stacked cells. Exactly three items: three columns,
@@ -43,6 +46,7 @@
   }
 
   .nc-stats-strip > * > :first-child {
+    justify-content: flex-start;
     min-inline-size: 0;
   }
 

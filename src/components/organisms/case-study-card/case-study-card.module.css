@@ -124,6 +124,13 @@
   align-items: baseline;
 }
 
+/* Numbers right-aligned in their shared column, as figures are set in a
+   table: every caption sits the same distance from its number, instead
+   of a wider gap after short values like "4" */
+.nc-case-study-card__stats > :global(p) > :first-child {
+  justify-self: end;
+}
+
 /* States: the control family, as in the spec */
 @media (hover: hover) {
   .nc-case-study-card__body:hover {
@@ -179,6 +186,10 @@
   .nc-case-study-card__stats > :global(p) {
     grid-column: auto;
     display: flex;
+  }
+
+  .nc-case-study-card__stats > :global(p) > :first-child {
+    justify-self: auto;
   }
 }
 
