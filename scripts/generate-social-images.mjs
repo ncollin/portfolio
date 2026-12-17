@@ -30,8 +30,8 @@ const previews = [
   {
     file: "default",
     label: "FRONTEND TECH LEAD / LAVAL, QC",
-    lines: ["UI foundations", "teams ship on."],
-    detail: "DESIGN SYSTEMS / FRONTEND ARCHITECTURE",
+    lines: ["UI foundations teams", "and their AI agents", "ship on."],
+    detail: "DESIGN SYSTEMS / FRONTEND ARCHITECTURE / AI-READY DELIVERY",
   },
   {
     file: "component-library",
@@ -47,8 +47,8 @@ const previews = [
   },
   {
     file: "ai-delivery-lifecycle",
-    label: "CASE STUDY 01 / PERSONAL PROJECT",
-    lines: ["Bringing AI agents into", "the whole delivery", "lifecycle"],
+    label: "CASE STUDY 01 / PERSONAL PROJECT + TEAM PRACTICE",
+    lines: ["Testing whether a team", "can really deliver", "with AI agents"],
     detail: "AI AGENTS / REVIEW GATES / EVIDENCE",
   },
   {

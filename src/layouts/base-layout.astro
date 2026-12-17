@@ -58,7 +58,7 @@ canonicalURL.pathname = canonicalURL.pathname.replace(/\/+$/, "") || "/";
 const imageURL = new URL(image ?? "/assets/social/default.png", Astro.site);
 const socialImageAlt = imageAlt ?? (image
   ? undefined
-  : "Nico Collin - Frontend Tech Lead. UI foundations teams ship on.");
+  : "Nico Collin - Frontend Tech Lead. UI foundations teams and their AI agents ship on.");
 const person = {
   "@type": "Person",
   "@id": new URL("/#person", Astro.site).href,
