@@ -17,17 +17,18 @@ import LessonList from "@organisms/lesson-list/lesson-list.astro";
 import LessonBlock from "@molecules/lesson-block/lesson-block.astro";
 import GatePipeline from "./_components/gate-pipeline/gate-pipeline.astro";
 
-const headline = "Bringing AI agents into the whole delivery lifecycle";
+const headline = "Testing whether a team can really deliver with AI agents";
 ---
 
 <BaseLayout
   pageType="article"
   headline={headline}
   datePublished="2026-12-07T12:00:00-05:00"
-  title="Bringing AI agents into the whole delivery lifecycle · Nico Collin"
-  description="A personal proof of concept: AI agents propose, people approve, from initiative to stories to component design, with every run kept as evidence."
+  dateModified="2026-12-16T12:00:00-05:00"
+  title="Testing whether a team can really deliver with AI agents · Nico Collin"
+  description="A personal proof of concept: AI agents take part in the whole flow, from initiative to design, and a person approves every step. Most failures were context problems, not prompt problems."
   image="/assets/social/ai-delivery-lifecycle.png"
-  imageAlt="Bringing AI agents into the whole delivery lifecycle - a personal case study by Nico Collin."
+  imageAlt="Testing whether a team can really deliver with AI agents - a personal case study by Nico Collin."
   brand="spec"
 >
   <Link variant="standalone" size="md" href="/#work">
@@ -36,26 +37,29 @@ const headline = "Bringing AI agents into the whole delivery lifecycle";
   </Link>
   <Hero
     variant="page"
-    eyebrow="Case study 01 · Personal project · 2026 · In progress"
+    eyebrow="Case study 01 · Personal project + team practice · 2026 · In progress"
     title={headline}
-    lead="AI already helps each developer write code faster. On my own time, I built a proof of concept to test something bigger: agents that take part in the whole delivery flow, from spec to stories to design, with a person approving every step."
+    lead="Every team is being told to “use AI.” Very few can say what has to be true before a team can actually deliver that way. I built a working pipeline to find out: agents take part in the whole flow, from initiative to stories to design, and a person approves, changes or blocks every step."
   />
 
   <FactsStrip>
     <Fact label="Role" value="Solo project: designed the flow, built it, reviewed every gate" />
     <Fact label="Tools" value="Claude Code, Docker, TypeScript, Figma, Spectacular" />
-    <Fact label="Test case" value="A button component, from Figma design to component spec" />
+    <Fact label="Test case" value="A button component, chosen on purpose as the smallest unit that still exercises the full flow (design, spec, accessibility, stories), so every failure would be visible and traceable" />
     <Fact label="Status" value="Proof of concept, 3 of 5 gates running live" />
   </FactsStrip>
 
   <StatsStrip>
-    <Stat value="3/5" caption="review gates running live, from initiative to design" />
+    <Stat value="3/5" caption="review gates running live" />
+    <Stat value="27" caption="accessibility requirements traced into the component spec" />
+    <Stat value="4/4" caption="identical-context runs produced the same output" />
+    <Stat value="49→6" caption="button variants after reworking the Figma design so agents could read it" />
     <Stat value="4" caption="agent roles, each mirroring the person who reviews it" />
-    <Stat value="0→5" caption="enablers proposed once the agent had a skill, not just a role" />
+    <Stat value="0→5" caption="technical enablers proposed once the agent had a skill, not just a role" />
   </StatsStrip>
 
   <TextSection id="context" index="01" title="Context">
-    <p>The question wasn’t “can AI write a button?” It was whether a team could really work this way, and what has to be true first.</p>
+    <p>The question wasn’t whether AI can write a button. It was whether a team could really work this way, and what must be true first.</p>
     <p>I built a small orchestrator that simulates where each step would happen: a spec marked ready in Confluence, pipelines running as containers, proposals written as Jira items and pull requests. At every gate, a person approves, asks for changes or blocks the run.</p>
     <GatePipeline slot="figure" />
   </TextSection>
@@ -100,9 +104,17 @@ const headline = "Bringing AI agents into the whole delivery lifecycle";
     <p><strong>Design authoring matters.</strong> The first button design didn’t extract cleanly from Figma. A reworked version, with 6 variants instead of 49, did.</p>
   </TextSection>
 
+  <TextSection id="real-team" index="05" title="Taking it to a real team">
+    <p>The proof of concept only matters if a team can adopt it. In parallel, I’m applying the same principles at work, on a client platform with three squads.</p>
+    <p><strong>One source of standards.</strong> I ran a full-day workshop with the three squad leads to map missing frontend documentation, for developers first and agents second. We agreed on one rule: architecture and conventions live in the dev portal as the single source of truth, how-tos live in each package’s README, and agent and skill files reference those instead of copying them.</p>
+    <p><strong>Figma as the source of truth.</strong> Design tokens and icons are extracted from Figma into the monorepo. Agents don’t use them automatically yet. That gap is exactly what the proof of concept is designed to close.</p>
+    <p><strong>Shared ownership.</strong> Squad leads are taking ownership of their part of the docs. Adoption is a people problem, so I’m building champions, not imposing process.</p>
+    <p><strong>Honest status.</strong> Early results are modest: a first set of documentation and guidelines is in place, design token adoption is in progress, and bringing the component library to parity with the design system hasn’t started yet.</p>
+  </TextSection>
+
   <LessonList
     id="lessons"
-    index="05"
+    index="06"
     title="What I’m learning"
     intro="Next up: the technical approach and the pull request gates."
   >
@@ -118,7 +130,22 @@ const headline = "Bringing AI agents into the whole delivery lifecycle";
       statement="Recording a gap is a result."
       support="Halfway through, I caught myself perfecting details. “The whole flow first” kept the POC on its real question."
     />
+    <LessonBlock
+      statement="Rigour beats speed."
+      support="Recording every run and measuring normal variation is slower than demoing a good result, but it’s the only way to know a change actually helped."
+    />
   </LessonList>
+
+  <TextSection id="for-a-team" index="07" title="What this means for a team">
+    <p>If I were starting AI adoption on a new team tomorrow, I’d do four things first.</p>
+    <ol>
+      <li>Fix context before prompts: decide what the agent can read.</li>
+      <li>Keep one source of standards that people and agents both use.</li>
+      <li>Record runs and measure variation before crediting any change.</li>
+      <li>Fit agents to the team’s real lifecycle, not the other way around.</li>
+    </ol>
+    <p>Building something similar? <Link variant="inline" href="/#contact">I’d like to compare notes</Link>.</p>
+  </TextSection>
 
   <CaseStudyNav
     next={{ href: "/case-studies/component-library", title: "Taking control of an inherited component library" }}

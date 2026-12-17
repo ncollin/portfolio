@@ -24,3 +24,12 @@
 .nc-text-section__body > p:first-child {
   color: var(--nc-color-text-primary);
 }
+
+/* Prose lists, same treatment as the gate pipeline's lists */
+.nc-text-section__body > :is(ol, ul) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-gap-xs);
+  margin: 0;
+  padding-inline-start: var(--nc-padding-lg);
+}

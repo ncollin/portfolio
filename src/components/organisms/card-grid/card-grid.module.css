@@ -30,3 +30,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Exactly four items: two columns from md, instead of three plus one orphan */
+@media (min-width: 48em) {
+  .nc-card-grid__list:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
